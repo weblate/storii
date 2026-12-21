@@ -10,8 +10,9 @@ part 'player_theme.g.dart';
 
 @riverpod
 Color? playerDominantColor(Ref ref) {
+  final useNowPlaying = ref.watch(useNowPlayingThemeProvider);
   final backgroundTheme = ref.watch(playerBackgroundThemeProvider);
-  if (backgroundTheme == .none) return null;
+  if (!useNowPlaying && (backgroundTheme == .none)) return null;
 
   final itemId = ref.watch(sessionProvider.select((s) => s?.libraryItemId));
   if (itemId == null) return null;
