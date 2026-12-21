@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- moved offline mode toggle to server connection sheet
+
 ## [v0.14.3] - 2026-12-20
 
 ### Fixed
