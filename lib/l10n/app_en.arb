@@ -3,6 +3,8 @@
   "login": "Login",
   "logout": "Logout",
   "addServer": "Add Server",
+  "serverRequired": "Audiobookshelf server is required to use this app",
+  "help": "Help",
   "serverUrl": "Server URL",
   "validateServer": "Validate Server",
   "advanced": "Advanced",
