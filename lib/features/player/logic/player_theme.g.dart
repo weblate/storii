@@ -49,7 +49,7 @@ final class PlayerDominantColorProvider
 }
 
 String _$playerDominantColorHash() =>
-    r'b3bd8da72675561bd41cbf70d5b2b15746a7dbc0';
+    r'e46e6711b6f2140bc6812cc4de12993ce30e5e0a';
 
 @ProviderFor(playerTheme)
 final playerThemeProvider = PlayerThemeFamily._();

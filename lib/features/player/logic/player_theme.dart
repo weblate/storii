@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:storii/app/providers/settings_provider.dart';
 import 'package:storii/features/library/logic/cover_url_provider.dart';
-import 'package:storii/features/player/logic/dominant_color.dart';
+import 'package:storii/features/player/logic/image_seed_color.dart';
 import 'package:storii/features/player/logic/session_notifier.dart';
 
 part 'player_theme.g.dart';
@@ -20,7 +20,7 @@ Color? playerDominantColor(Ref ref) {
   final coverUrl = ref.watch(coverUrlProvider(itemId, type: .item));
   if (coverUrl == null) return null;
 
-  return ref.watch(dominantColorProvider(coverUrl)).value;
+  return ref.watch(imageSeedColorProvider(coverUrl)).value;
 }
 
 @riverpod

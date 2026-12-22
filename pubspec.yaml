@@ -47,6 +47,7 @@ dependencies:
       ref: minor
       path: just_audio
 
+  material_color_utilities: ^0.13.0
   material_ui: ^1.14.0
   mime: ^2.1.0
   package_info_plus: ^10.2.2
