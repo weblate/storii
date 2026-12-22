@@ -1,3 +1,4 @@
+import 'package:flex_color_picker/flex_color_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:storii/app/config/constants.dart';
@@ -59,7 +60,15 @@ class _AppColorSheetState extends ConsumerState<_AppColorSheet> {
     super.dispose();
   }
 
-  void _onChanged(String value) {
+  void _onColorChanged(Color color) {
+    setState(() {
+      _previewColor = color;
+      _error = null;
+      _controller.text = color.toHexNoAlpha();
+    });
+  }
+
+  void _onHexChanged(String value) {
     setState(() {
       _error = null;
       try {
@@ -99,8 +108,13 @@ class _AppColorSheetState extends ConsumerState<_AppColorSheet> {
               ),
               suffixIconConstraints: const .new(maxWidth: 48, maxHeight: 48),
             ),
-            onChanged: _onChanged,
+            onChanged: _onHexChanged,
           ),
+        ),
+        ColorPicker(
+          color: _previewColor,
+          onColorChanged: _onColorChanged,
+          pickersEnabled: const {.wheel: true, .primary: false, .accent: false},
         ),
         Container(
           margin: const .symmetric(horizontal: 24),
