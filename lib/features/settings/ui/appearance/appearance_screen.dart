@@ -10,7 +10,6 @@ import 'package:storii/features/settings/ui/appearance/datetime_format_tile.dart
 import 'package:storii/features/settings/ui/appearance/font_family.dart';
 import 'package:storii/features/settings/ui/appearance/font_scale.dart';
 import 'package:storii/features/settings/ui/appearance/marquee_speed_tile.dart';
-import 'package:storii/features/settings/ui/appearance/scheme_variant_tile.dart';
 import 'package:storii/features/settings/ui/appearance/system_theme_tile.dart';
 import 'package:storii/features/settings/ui/settings_header.dart';
 import 'package:storii/features/settings/ui/settings_reset_button.dart';
@@ -108,9 +107,8 @@ class AppearanceScreen extends ConsumerWidget {
                       .setUseNowPlayingTheme(value);
                 },
               ),
-              const SystemThemeTile(),
               const AppColorTile(),
-              const SchemeVariantTile(),
+              const SystemThemeTile(),
             ],
           ),
           SettingsHeader(

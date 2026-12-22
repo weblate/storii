@@ -119,6 +119,7 @@
   "appearance": "Appearance",
   "theme": "Theme",
   "reset": "Reset",
+  "resetToDefault": "Reset to default",
   "resetSettingsQ": "Reset Settings?",
   "resetSettingsTxt": "This will revert all preferences to their default values.",
   "settingsReset": "Settings are reset",
