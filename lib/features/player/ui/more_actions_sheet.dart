@@ -6,6 +6,7 @@ import 'package:storii/app/models/enums.dart';
 import 'package:storii/app/providers/settings_provider.dart';
 import 'package:storii/features/player/ui/full_player_actions.dart';
 import 'package:storii/features/player/ui/player_actions_edit_view.dart';
+import 'package:storii/shared/helpers/abs_model_extensions.dart';
 import 'package:storii/shared/widgets/app_bottom_sheet.dart';
 
 class MoreActionsSheet extends ConsumerWidget {
@@ -40,69 +41,83 @@ class MoreActionsSheet extends ConsumerWidget {
         minChildSize: 0.4,
         initialChildSize: 0.6,
         expand: false,
-        shouldCloseOnMinExtent: false,
-        builder: (context, controller) => SingleChildScrollView(
-          controller: controller,
-          child: Column(
-            mainAxisSize: .min,
-            children: [
-              Padding(
-                padding: const .all(16),
-                child: Stack(
-                  alignment: .center,
-                  children: [
-                    Align(
-                      child: Text(
-                        l10n.more,
-                        style: bottomSheetTitleTextStyle(context),
-                      ),
-                    ),
-                    if (!inBigLayout)
+        builder: (context, controller) {
+          final playMethod = session.playMethod;
+          return SingleChildScrollView(
+            controller: controller,
+            child: Column(
+              mainAxisSize: .min,
+              children: [
+                Padding(
+                  padding: const .all(16),
+                  child: Stack(
+                    alignment: .center,
+                    children: [
                       Align(
-                        alignment: .centerRight,
-                        child: IconButton(
-                          tooltip: l10n.edit,
-                          onPressed: () => _openEditSheet(context),
-                          icon: const Icon(Icons.edit),
+                        child: Text(
+                          l10n.more,
+                          style: bottomSheetTitleTextStyle(context),
                         ),
                       ),
-                  ],
+                      if (!inBigLayout)
+                        Align(
+                          alignment: .centerRight,
+                          child: IconButton(
+                            tooltip: l10n.edit,
+                            onPressed: () => _openEditSheet(context),
+                            icon: const Icon(Icons.edit),
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
-              ),
-              ...remaining
-                  .map((a) => a.widget(context, session, inOverflow: true))
-                  .whereType<Widget>(),
-              SwitchListTile(
-                value: ref.watch(useWavySliderProvider),
-                title: Text(l10n.wavySlider),
-                secondary: const Icon(Icons.waves),
-                subtitle: Text(l10n.wavySliderSubtitle),
-                onChanged: (value) => ref
-                    .read(userSettingsProvider.notifier)
-                    .setUseWavySlider(value),
-              ),
-              SwitchListTile(
-                value: ref.watch(showChapterProgressSliderProvider),
-                title: Text(l10n.chapterProgressBar),
-                secondary: const Icon(Icons.segment),
-                subtitle: Text(l10n.chapterProgressBarSubtitle),
-                onChanged: (value) => ref
-                    .read(userSettingsProvider.notifier)
-                    .setShowChapterProgressSlider(value),
-              ),
-              SwitchListTile(
-                value: ref.watch(scaleTimeBySpeedProvider),
-                title: Text(l10n.speedAdjustedTime),
-                secondary: const Icon(Icons.av_timer),
-                subtitle: Text(l10n.speedAdjustedTimeSubtitle),
-                onChanged: (value) => ref
-                    .read(userSettingsProvider.notifier)
-                    .setScaleTimeBySpeed(value),
-              ),
-              const SizedBox(height: 48),
-            ],
-          ),
-        ),
+                ...remaining
+                    .map((a) => a.widget(context, session, inOverflow: true))
+                    .whereType<Widget>(),
+                SwitchListTile(
+                  value: ref.watch(useWavySliderProvider),
+                  title: Text(l10n.wavySlider),
+                  secondary: const Icon(Icons.waves),
+                  subtitle: Text(l10n.wavySliderSubtitle),
+                  onChanged: (value) => ref
+                      .read(userSettingsProvider.notifier)
+                      .setUseWavySlider(value),
+                ),
+                SwitchListTile(
+                  value: ref.watch(showChapterProgressSliderProvider),
+                  title: Text(l10n.chapterProgressBar),
+                  secondary: const Icon(Icons.segment),
+                  subtitle: Text(l10n.chapterProgressBarSubtitle),
+                  onChanged: (value) => ref
+                      .read(userSettingsProvider.notifier)
+                      .setShowChapterProgressSlider(value),
+                ),
+                SwitchListTile(
+                  value: ref.watch(scaleTimeBySpeedProvider),
+                  title: Text(l10n.speedAdjustedTime),
+                  secondary: const Icon(Icons.av_timer),
+                  subtitle: Text(l10n.speedAdjustedTimeSubtitle),
+                  onChanged: (value) => ref
+                      .read(userSettingsProvider.notifier)
+                      .setScaleTimeBySpeed(value),
+                ),
+                if (playMethod != null)
+                  Padding(
+                    padding: const .all(16),
+                    child: Text(
+                      playMethod.label,
+                      textAlign: .center,
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: Theme.of(context).colorScheme.outlineVariant,
+                        fontStyle: .italic,
+                      ),
+                    ),
+                  ),
+                const SizedBox(height: 48),
+              ],
+            ),
+          );
+        },
       ),
     );
   }

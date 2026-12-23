@@ -22,7 +22,7 @@ PlayerCoverGeometry playerCoverGeometry({
         )
       : (screenWidth - 32).clamp(
           0.0,
-          math.min(maxImgSizeInFullPlayer, screenHeight * 0.45),
+          math.min(maxImgSizeInFullPlayer, screenHeight * 0.4),
         );
   final fullLeft = isLandscape
       ? fullPlayerHeaderHeight

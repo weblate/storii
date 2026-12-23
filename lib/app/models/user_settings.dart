@@ -78,7 +78,7 @@ class DefaultUserSettings {
   static const libraryPageSize = 60;
   static const seriesPageSize = 20;
   static const imageMaxSize = 180.0;
-  static const stackedImagesCardMaxWidth = 400.0;
+  static const stackedImagesCardMaxWidth = 360.0;
   static const listViewImageSize = 72.0;
   static const isSleepWindowOn = false;
   static const sleepWindow = (1320, 360);

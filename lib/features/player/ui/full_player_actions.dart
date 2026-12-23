@@ -2,7 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:storii/api/abs/abs_api.dart';
 import 'package:storii/app/config/constants.dart';
-import 'package:storii/app/init.dart';
 import 'package:storii/app/models/enums.dart';
 import 'package:storii/app/providers/settings_provider.dart';
 import 'package:storii/features/equalizer/ui/equalizer_sheet.dart';
@@ -51,32 +50,13 @@ class FullPlayerActionsWidget extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final pinned = ref.watch(pinnedPlayerActionsProvider);
-    final pinnedSet = pinned.toSet();
-    final remaining = FullPlayerActions.values
-        .where((action) => !pinnedSet.contains(action))
-        .toList();
 
     return Row(
       mainAxisAlignment: .spaceAround,
-      children: [
-        ...pinned.map((a) => a.widget(context, session)).whereType<Widget>(),
-        IconButton(
-          tooltip: l10n.more,
-          onPressed: () {
-            showModalBottomSheet(
-              context: context,
-              shape: const RoundedRectangleBorder(
-                borderRadius: .vertical(top: .circular(kRadiusXl)),
-              ),
-              useSafeArea: true,
-              isScrollControlled: true,
-              builder: (context) =>
-                  MoreActionsSheet(remaining: remaining, session: session),
-            );
-          },
-          icon: const Icon(Icons.more_horiz),
-        ),
-      ],
+      children: pinned
+          .map((a) => a.widget(context, session))
+          .whereType<Widget>()
+          .toList(),
     );
   }
 }
