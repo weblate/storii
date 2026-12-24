@@ -13,6 +13,8 @@ class ButtonLayoutDefault extends StatelessWidget {
       children: [
         IconButton(
           icon: const Icon(Icons.skip_previous, size: 36),
+          padding: .zero,
+          constraints: const .tightFor(width: 56, height: 56),
           onPressed: audioHandler.skipToPrevious,
         ),
         const AppSeekButton(isForward: false),
@@ -20,6 +22,8 @@ class ButtonLayoutDefault extends StatelessWidget {
         const AppSeekButton(isForward: true),
         IconButton(
           icon: const Icon(Icons.skip_next, size: 36),
+          padding: .zero,
+          constraints: const .tightFor(width: 56, height: 56),
           onPressed: audioHandler.skipToNext,
         ),
       ],

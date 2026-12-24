@@ -46,10 +46,9 @@ class MoreActionsSheet extends ConsumerWidget {
           return SingleChildScrollView(
             controller: controller,
             child: Column(
-              mainAxisSize: .min,
               children: [
                 Padding(
-                  padding: const .all(16),
+                  padding: const .fromLTRB(16, 16, 16, 0),
                   child: Stack(
                     alignment: .center,
                     children: [
@@ -108,7 +107,7 @@ class MoreActionsSheet extends ConsumerWidget {
                       playMethod.label,
                       textAlign: .center,
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: Theme.of(context).colorScheme.outlineVariant,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
                         fontStyle: .italic,
                       ),
                     ),

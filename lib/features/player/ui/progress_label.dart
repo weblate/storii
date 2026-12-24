@@ -26,7 +26,7 @@ class ProgressLabel extends StatelessWidget {
 
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerLowest,
+        color: theme.colorScheme.surface.withValues(alpha: 0.6),
         borderRadius: .circular(kRadius),
       ),
       child: Padding(
@@ -35,7 +35,7 @@ class ProgressLabel extends StatelessWidget {
           '${l10n.progressPercentComplete(percent)}  $kSmallDot  '
           '${remaining.toReadableDuration(isLeft: true)}',
           style: theme.textTheme.labelMedium?.copyWith(
-            color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.9),
+            color: theme.colorScheme.onSurfaceVariant,
             fontWeight: .bold,
             letterSpacing: 1,
           ),

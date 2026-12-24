@@ -3,8 +3,6 @@ import 'dart:math' as math;
 import 'package:storii/app/config/constants.dart';
 
 const fullPlayerHeaderHeight = 56.0;
-const fullPlayerBottomPadding = 32.0;
-const playerCoverContentGap = 16.0;
 
 typedef PlayerCoverGeometry = ({double size, double left, double top});
 
