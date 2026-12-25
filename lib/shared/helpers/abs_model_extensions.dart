@@ -293,6 +293,13 @@ extension AudiobookX on LibraryItem {
 
   bool get isPodcast => mediaType == .podcast;
 
+  bool get isSerial =>
+      isPodcast &&
+      media.metadata.map(
+        book: (_) => false,
+        podcast: (m) => m.podcastType == .serial,
+      );
+
   int get episodeCount => episodes.length;
 }
 

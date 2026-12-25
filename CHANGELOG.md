@@ -8,6 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/).
 
 ### Added
 
+- play oldest unplayed episode first for serial podcasts
 - wheel color picker in app color
 - scroll to book when opening a series from book detail screen
 
