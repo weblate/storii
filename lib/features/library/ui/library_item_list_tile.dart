@@ -150,6 +150,8 @@ class LibraryItemListTile extends ConsumerWidget {
                     fillColor: false,
                   ),
                   if (seriesNumBooks != null) StackBadge('$seriesNumBooks'),
+                  if (item.seriesSequence != null && !isSeries)
+                    StackBadge('#${item.seriesSequence}'),
                   if (showPlay && !item.hasItemError)
                     PlayButtonBadge(
                       itemId: item.id,

@@ -162,7 +162,11 @@ final routerProvider = Provider<GoRouter>((ref) {
                     path: ':id',
                     builder: (context, state) {
                       final id = state.pathParameters['id']!;
-                      return SeriesDetailScreen(id: id);
+                      final scrollToItemId = state.extra as String?;
+                      return SeriesDetailScreen(
+                        id: id,
+                        scrollToItemId: scrollToItemId,
+                      );
                     },
                   ),
                 ],
