@@ -48,7 +48,11 @@ class LibrarySettingsScreen extends ConsumerWidget {
         children: [
           SettingsHeader(
             title: l10n.library,
-            children: const [ReorderHomeShelvesTile(), RememberSortTile()],
+            children: const [
+              ReorderHomeShelvesTile(),
+              RememberSortTile(),
+              EpisodeSortFilterTile(),
+            ],
           ),
           SettingsHeader(
             title: l10n.display,

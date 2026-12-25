@@ -103,6 +103,7 @@ class UserSettingsNotifier extends _$UserSettingsNotifier {
       s.copyWith(
         homeShelves: DefaultUserSettings.homeShelves,
         rememberSort: DefaultUserSettings.rememberSort,
+        rememberEpisodeSort: DefaultUserSettings.rememberEpisodeSort,
         stackedImagesVisible: DefaultUserSettings.stackedImagesVisible,
         libraryPageSize: DefaultUserSettings.libraryPageSize,
         seriesPageSize: DefaultUserSettings.seriesPageSize,

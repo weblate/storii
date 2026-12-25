@@ -10,23 +10,30 @@ part of 'episode_filter_provider.dart';
 // ignore_for_file: type=lint, type=warning
 
 @ProviderFor(EpisodeFilterNotifier)
-final episodeFilterProvider = EpisodeFilterNotifierProvider._();
+final episodeFilterProvider = EpisodeFilterNotifierFamily._();
 
 final class EpisodeFilterNotifierProvider
     extends $NotifierProvider<EpisodeFilterNotifier, EpisodeFilterState> {
-  EpisodeFilterNotifierProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'episodeFilterProvider',
-        isAutoDispose: true,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
+  EpisodeFilterNotifierProvider._({
+    required EpisodeFilterNotifierFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'episodeFilterProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
 
   @override
   String debugGetCreateSourceHash() => _$episodeFilterNotifierHash();
+
+  @override
+  String toString() {
+    return r'episodeFilterProvider'
+        ''
+        '($argument)';
+  }
 
   @$internal
   @override
@@ -39,13 +46,51 @@ final class EpisodeFilterNotifierProvider
       providerOverride: $SyncValueProvider<EpisodeFilterState>(value),
     );
   }
+
+  @override
+  bool operator ==(Object other) {
+    return other is EpisodeFilterNotifierProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
 }
 
 String _$episodeFilterNotifierHash() =>
-    r'8c998c2c622b25e1a6ff8197769a76ec55840619';
+    r'f55d4be9df91c0b8c78bf19806ffd5fef57a62ca';
+
+final class EpisodeFilterNotifierFamily extends $Family
+    with
+        $ClassFamilyOverride<
+          EpisodeFilterNotifier,
+          EpisodeFilterState,
+          EpisodeFilterState,
+          EpisodeFilterState,
+          String
+        > {
+  EpisodeFilterNotifierFamily._()
+    : super(
+        retry: null,
+        name: r'episodeFilterProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  EpisodeFilterNotifierProvider call(String itemId) =>
+      EpisodeFilterNotifierProvider._(argument: itemId, from: this);
+
+  @override
+  String toString() => r'episodeFilterProvider';
+}
 
 abstract class _$EpisodeFilterNotifier extends $Notifier<EpisodeFilterState> {
-  EpisodeFilterState build();
+  late final _$args = ref.$arg as String;
+  String get itemId => _$args;
+
+  EpisodeFilterState build(String itemId);
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
@@ -58,7 +103,7 @@ abstract class _$EpisodeFilterNotifier extends $Notifier<EpisodeFilterState> {
               Object?,
               Object?
             >;
-    return element.handleCreate(ref, build);
+    return element.handleCreate(ref, () => build(_$args));
   }
 }
 
@@ -130,7 +175,7 @@ final class FilteredEpisodesProvider
   }
 }
 
-String _$filteredEpisodesHash() => r'5f18d28c4f1ed303e860ced26af7c49c59b11e65';
+String _$filteredEpisodesHash() => r'f6088fb5c9de4475ba78794f81af11c70d45db9b';
 
 final class FilteredEpisodesFamily extends $Family
     with

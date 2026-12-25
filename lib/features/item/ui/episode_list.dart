@@ -39,6 +39,7 @@ class _EpisodeListState extends ConsumerState<EpisodeList> {
           child: EpisodeListHeader(
             episodeCount: filtered.length,
             totalCount: widget.episodes.length,
+            itemId: widget.itemId,
           ),
         ),
         const SliverToBoxAdapter(child: Divider(height: 0)),

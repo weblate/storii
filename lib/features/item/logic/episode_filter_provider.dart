@@ -1,81 +1,46 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:storii/api/abs/abs_api.dart';
-import 'package:storii/app/init.dart';
+import 'package:storii/app/models/enums.dart';
 import 'package:storii/app/providers/media_progress_map_provider.dart';
+import 'package:storii/app/providers/settings_provider.dart';
+import 'package:storii/features/item/models/episode_filter_state.dart';
 import 'package:storii/shared/helpers/abs_model_extensions.dart';
 import 'package:storii/storage/local/downloads_store.dart';
+import 'package:storii/storage/local/episode_sort_filter_store.dart';
 
 part 'episode_filter_provider.g.dart';
 
-enum EpisodeFilter {
-  all,
-  incomplete,
-  inProgress,
-  completed,
-  downloaded;
-
-  String get label => switch (this) {
-    .all => l10n.all,
-    .incomplete => l10n.inComplete,
-    .inProgress => l10n.inProgress,
-    .completed => l10n.completed,
-    .downloaded => l10n.downloaded,
-  };
-}
-
-enum EpisodeSort {
-  published,
-  title,
-  seasonEpisode,
-  duration;
-
-  String get label => switch (this) {
-    .published => l10n.publishedDate,
-    .title => l10n.title,
-    .seasonEpisode => 'Season / Episode',
-    .duration => l10n.duration,
-  };
-}
-
-class EpisodeFilterState {
-  const new({
-    this.filter = .all,
-    this.sort = .published,
-    this.ascending = false,
-  });
-
-  final EpisodeFilter filter;
-  final EpisodeSort sort;
-  final bool ascending;
-
-  EpisodeFilterState copyWith({
-    EpisodeFilter? filter,
-    EpisodeSort? sort,
-    bool? ascending,
-  }) {
-    return EpisodeFilterState(
-      filter: filter ?? this.filter,
-      sort: sort ?? this.sort,
-      ascending: ascending ?? this.ascending,
-    );
-  }
-}
-
 @riverpod
 class EpisodeFilterNotifier extends _$EpisodeFilterNotifier {
+  bool get _remember => ref.watch(rememberEpisodeSortProvider);
+
   @override
-  EpisodeFilterState build() => const EpisodeFilterState();
+  EpisodeFilterState build(String itemId) {
+    if (!_remember) return const EpisodeFilterState();
+    final saved = ref.read(episodeSortFilterStoreProvider).get(itemId);
+    return saved ?? const EpisodeFilterState();
+  }
 
   void setFilter(EpisodeFilter filter) {
     state = state.copyWith(filter: filter);
+    _persist();
   }
 
   void setSort(EpisodeSort sort) {
     state = state.copyWith(sort: sort);
+    _persist();
   }
 
   void toggleAscending() {
     state = state.copyWith(ascending: !state.ascending);
+    _persist();
+  }
+
+  Future<void> _persist() async {
+    if (!_remember) return;
+    await ref
+        .read(episodeSortFilterStoreProvider)
+        .save(itemId, state.copyWith());
   }
 }
 
@@ -85,7 +50,7 @@ List<PodcastEpisode> filteredEpisodes(
   required List<PodcastEpisode> episodes,
   required String itemId,
 }) {
-  final filterState = ref.watch(episodeFilterProvider);
+  final filterState = ref.watch(episodeFilterProvider(itemId));
   final progressMap = ref.watch(mediaProgressMapProvider).value ?? {};
   final downloads = ref.watch(downloadsProvider).value ?? const {};
   final downloadedKeys = {

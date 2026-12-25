@@ -95,7 +95,7 @@ final class UserSettingsNotifierProvider
 }
 
 String _$userSettingsNotifierHash() =>
-    r'277f6036a16174bc08c37e802241b3506952b98e';
+    r'6ab70d2868e71bfba42d9722130819771620a330';
 
 abstract class _$UserSettingsNotifier extends $Notifier<UserSettings?> {
   UserSettings? build();
@@ -304,6 +304,9 @@ extension UserSettingsSetters on UserSettingsNotifier {
 
   Future<void> setRememberSort(bool value) =>
       _save(state?.copyWith(rememberSort: value));
+
+  Future<void> setRememberEpisodeSort(bool value) =>
+      _save(state?.copyWith(rememberEpisodeSort: value));
 
   Future<void> setLibrarySortAscending(bool value) =>
       _save(state?.copyWith(librarySortAscending: value));
@@ -697,6 +700,15 @@ final rememberSortProvider = Provider<bool>(
     ),
   ),
   name: 'rememberSortProvider',
+);
+
+final rememberEpisodeSortProvider = Provider<bool>(
+  (ref) => ref.watch(
+    userSettingsProvider.select(
+      (s) => s?.rememberEpisodeSort ?? DefaultUserSettings.rememberEpisodeSort,
+    ),
+  ),
+  name: 'rememberEpisodeSortProvider',
 );
 
 final librarySortAscendingProvider = Provider<bool>(

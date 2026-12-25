@@ -12,10 +12,26 @@ class RememberSortTile extends ConsumerWidget {
 
     return SwitchListTile(
       title: Text(l10n.rememberSort),
-      subtitle: Text(l10n.rememberSortSubtitle),
       value: rememberSort,
       onChanged: (value) {
         ref.read(userSettingsProvider.notifier).setRememberSort(value);
+      },
+    );
+  }
+}
+
+class EpisodeSortFilterTile extends ConsumerWidget {
+  const new({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final remember = ref.watch(rememberEpisodeSortProvider);
+
+    return SwitchListTile(
+      title: Text(l10n.rememberEpisodeSort),
+      value: remember,
+      onChanged: (value) {
+        ref.read(userSettingsProvider.notifier).setRememberEpisodeSort(value);
       },
     );
   }

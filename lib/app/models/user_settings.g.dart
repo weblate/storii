@@ -77,6 +77,9 @@ _UserSettings _$UserSettingsFromJson(
       DefaultUserSettings.marqueeSpeed,
   rememberSort:
       json['rememberSort'] as bool? ?? DefaultUserSettings.rememberSort,
+  rememberEpisodeSort:
+      json['rememberEpisodeSort'] as bool? ??
+      DefaultUserSettings.rememberEpisodeSort,
   librarySortAscending:
       json['librarySortAscending'] as bool? ??
       DefaultUserSettings.librarySortAscending,
@@ -319,6 +322,7 @@ Map<String, dynamic> _$UserSettingsToJson(
   'minBufferDuration': instance.minBufferDuration.inMicroseconds,
   'marqueeSpeed': instance.marqueeSpeed,
   'rememberSort': instance.rememberSort,
+  'rememberEpisodeSort': instance.rememberEpisodeSort,
   'librarySortAscending': instance.librarySortAscending,
   'authorSortAscending': instance.authorSortAscending,
   'seriesSortAscending': instance.seriesSortAscending,

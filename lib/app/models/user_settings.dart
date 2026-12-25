@@ -33,6 +33,7 @@ class DefaultUserSettings {
   static const marqueeSpeed = 40.0;
   static const stackedImagesVisible = 4;
   static const rememberSort = true;
+  static const rememberEpisodeSort = true;
   static const librarySortAscending = true;
   static const authorSortAscending = true;
   static const seriesSortAscending = true;
@@ -153,6 +154,8 @@ sealed class UserSettings with _$UserSettings {
     @Default(DefaultUserSettings.marqueeSpeed) double marqueeSpeed,
 
     @Default(DefaultUserSettings.rememberSort) bool rememberSort,
+
+    @Default(DefaultUserSettings.rememberEpisodeSort) bool rememberEpisodeSort,
 
     @Default(DefaultUserSettings.librarySortAscending)
     bool librarySortAscending,
