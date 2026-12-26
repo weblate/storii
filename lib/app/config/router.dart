@@ -29,6 +29,7 @@ import 'package:storii/features/playlists/ui/playlists_screen.dart';
 import 'package:storii/features/search/ui/search_screen.dart';
 import 'package:storii/features/series/ui/series_detail_screen.dart';
 import 'package:storii/features/series/ui/series_list_screen.dart';
+import 'package:storii/features/settings/logic/settings_index.dart';
 import 'package:storii/features/settings/ui/advanced/advanced_settings_screen.dart';
 import 'package:storii/features/settings/ui/advanced/app_data_manager_screen.dart';
 import 'package:storii/features/settings/ui/appearance/appearance_screen.dart';
@@ -162,7 +163,11 @@ final routerProvider = Provider<GoRouter>((ref) {
                     path: ':id',
                     builder: (context, state) {
                       final id = state.pathParameters['id']!;
-                      return SeriesDetailScreen(id: id);
+                      final scrollToItemId = state.extra as String?;
+                      return SeriesDetailScreen(
+                        id: id,
+                        scrollToItemId: scrollToItemId,
+                      );
                     },
                   ),
                 ],
@@ -232,30 +237,51 @@ final routerProvider = Provider<GoRouter>((ref) {
                 routes: [
                   GoRoute(
                     path: 'settings',
-                    builder: (context, state) => const SettingsScreen(),
+                    builder: (_, state) => SettingsScreen(
+                      targetId: parseSettingId(
+                        state.uri.queryParameters['target'],
+                      ),
+                    ),
                     routes: [
                       GoRoute(
                         path: 'appearance',
-                        builder: (context, state) => const AppearanceScreen(),
+                        builder: (_, state) => AppearanceScreen(
+                          targetId: parseSettingId(
+                            state.uri.queryParameters['target'],
+                          ),
+                        ),
                       ),
                       GoRoute(
                         path: 'player',
-                        builder: (context, state) =>
-                            const PlayerSettingsScreen(),
+                        builder: (_, state) => PlayerSettingsScreen(
+                          targetId: parseSettingId(
+                            state.uri.queryParameters['target'],
+                          ),
+                        ),
                       ),
                       GoRoute(
                         path: 'downloads',
-                        builder: (context, state) =>
-                            const DownloadsSettingsScreen(),
+                        builder: (_, state) => DownloadsSettingsScreen(
+                          targetId: parseSettingId(
+                            state.uri.queryParameters['target'],
+                          ),
+                        ),
                       ),
                       GoRoute(
                         path: 'library',
-                        builder: (context, state) =>
-                            const LibrarySettingsScreen(),
+                        builder: (_, state) => LibrarySettingsScreen(
+                          targetId: parseSettingId(
+                            state.uri.queryParameters['target'],
+                          ),
+                        ),
                       ),
                       GoRoute(
                         path: 'advanced',
-                        builder: (_, _) => const AdvancedSettingsScreen(),
+                        builder: (_, state) => AdvancedSettingsScreen(
+                          targetId: parseSettingId(
+                            state.uri.queryParameters['target'],
+                          ),
+                        ),
                         routes: [
                           GoRoute(
                             path: 'storage',
@@ -265,8 +291,11 @@ final routerProvider = Provider<GoRouter>((ref) {
                       ),
                       GoRoute(
                         path: 'customization',
-                        builder: (context, state) =>
-                            const CustomizationSettingsScreen(),
+                        builder: (_, state) => CustomizationSettingsScreen(
+                          targetId: parseSettingId(
+                            state.uri.queryParameters['target'],
+                          ),
+                        ),
                       ),
                     ],
                   ),

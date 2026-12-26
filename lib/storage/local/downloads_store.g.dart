@@ -90,3 +90,74 @@ final class DownloadsProvider
 }
 
 String _$downloadsHash() => r'4ddce7893039daa9b359fe13626fbb84a0c2e705';
+
+@ProviderFor(completeDownloadsByPrefix)
+final completeDownloadsByPrefixProvider = CompleteDownloadsByPrefixFamily._();
+
+final class CompleteDownloadsByPrefixProvider
+    extends $FunctionalProvider<AsyncValue<int>, int, FutureOr<int>>
+    with $FutureModifier<int>, $FutureProvider<int> {
+  CompleteDownloadsByPrefixProvider._({
+    required CompleteDownloadsByPrefixFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'completeDownloadsByPrefixProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$completeDownloadsByPrefixHash();
+
+  @override
+  String toString() {
+    return r'completeDownloadsByPrefixProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<int> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<int> create(Ref ref) {
+    final argument = this.argument as String;
+    return completeDownloadsByPrefix(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is CompleteDownloadsByPrefixProvider &&
+        other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$completeDownloadsByPrefixHash() =>
+    r'6c6cc7f1f9153bd59cc93625969c4f610a1eff8c';
+
+final class CompleteDownloadsByPrefixFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<int>, String> {
+  CompleteDownloadsByPrefixFamily._()
+    : super(
+        retry: null,
+        name: r'completeDownloadsByPrefixProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  CompleteDownloadsByPrefixProvider call(String libraryItemId) =>
+      CompleteDownloadsByPrefixProvider._(argument: libraryItemId, from: this);
+
+  @override
+  String toString() => r'completeDownloadsByPrefixProvider';
+}

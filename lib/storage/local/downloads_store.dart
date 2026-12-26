@@ -43,6 +43,18 @@ class DownloadsStore {
     return _decode(value, mediaItemIdKey);
   }
 
+  Future<int> getCompleteDownloadsByPrefix(String prefix) async {
+    int count = 0;
+    for (final key in _box.keys) {
+      if (!key.startsWith(prefix)) continue;
+      final value = await _box.get(key);
+      if (value == null) continue;
+      final item = _decode(value, key);
+      if (item != null && item.isComplete) count++;
+    }
+    return count;
+  }
+
   Future<Map<String, DownloadItem>> getAll() async {
     final map = <String, DownloadItem>{};
     for (final key in _box.keys) {
@@ -89,3 +101,10 @@ DownloadsStore downloadsStore(Ref ref) => const DownloadsStore();
 @riverpod
 Stream<Map<String, DownloadItem>> downloads(Ref ref) =>
     ref.watch(downloadsStoreProvider).watch();
+
+@riverpod
+Future<int> completeDownloadsByPrefix(Ref ref, String libraryItemId) async {
+  return ref
+      .read(downloadsStoreProvider)
+      .getCompleteDownloadsByPrefix(libraryItemId);
+}

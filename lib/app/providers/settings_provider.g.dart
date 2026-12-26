@@ -42,7 +42,7 @@ final class AppSettingsNotifierProvider
 }
 
 String _$appSettingsNotifierHash() =>
-    r'46c123e653bb35e47de67ab1ee28a5337e1c427e';
+    r'1b7c9b8650c1ac659eb4e405e51ba632162e3abc';
 
 abstract class _$AppSettingsNotifier extends $Notifier<AppSettings> {
   AppSettings build();
@@ -95,7 +95,7 @@ final class UserSettingsNotifierProvider
 }
 
 String _$userSettingsNotifierHash() =>
-    r'277f6036a16174bc08c37e802241b3506952b98e';
+    r'8a337cc20aec0f287b575db30b5f6f3c880dde96';
 
 abstract class _$UserSettingsNotifier extends $Notifier<UserSettings?> {
   UserSettings? build();
@@ -134,6 +134,12 @@ extension AppSettingsSetters on AppSettingsNotifier {
 
   Future<void> setUsePureBlack(bool value) =>
       _save(state.copyWith(usePureBlack: value));
+
+  Future<void> setCompletedColor(Color value) =>
+      _save(state.copyWith(completedColor: value));
+
+  Future<void> setInProgressColor(Color value) =>
+      _save(state.copyWith(inProgressColor: value));
 
   Future<void> setCurrentUser(UserDomain? value) =>
       _save(state.copyWith(currentUser: value));
@@ -185,6 +191,16 @@ final schemeVariantProvider = Provider<DynamicSchemeVariant>(
 final usePureBlackProvider = Provider<bool>(
   (ref) => ref.watch(appSettingsProvider.select((s) => s.usePureBlack)),
   name: 'usePureBlackProvider',
+);
+
+final completedColorProvider = Provider<Color>(
+  (ref) => ref.watch(appSettingsProvider.select((s) => s.completedColor)),
+  name: 'completedColorProvider',
+);
+
+final inProgressColorProvider = Provider<Color>(
+  (ref) => ref.watch(appSettingsProvider.select((s) => s.inProgressColor)),
+  name: 'inProgressColorProvider',
 );
 
 final currentUserProvider = Provider<UserDomain?>(
@@ -305,6 +321,9 @@ extension UserSettingsSetters on UserSettingsNotifier {
   Future<void> setRememberSort(bool value) =>
       _save(state?.copyWith(rememberSort: value));
 
+  Future<void> setRememberEpisodeSort(bool value) =>
+      _save(state?.copyWith(rememberEpisodeSort: value));
+
   Future<void> setLibrarySortAscending(bool value) =>
       _save(state?.copyWith(librarySortAscending: value));
 
@@ -331,6 +350,9 @@ extension UserSettingsSetters on UserSettingsNotifier {
 
   Future<void> setDownloadSortValue(DownloadSort value) =>
       _save(state?.copyWith(downloadSortValue: value));
+
+  Future<void> setPodcastBadgeType(PodcastBadgeType value) =>
+      _save(state?.copyWith(podcastBadgeType: value));
 
   Future<void> setFadeOnSleep(bool value) =>
       _save(state?.copyWith(fadeOnSleep: value));
@@ -699,6 +721,15 @@ final rememberSortProvider = Provider<bool>(
   name: 'rememberSortProvider',
 );
 
+final rememberEpisodeSortProvider = Provider<bool>(
+  (ref) => ref.watch(
+    userSettingsProvider.select(
+      (s) => s?.rememberEpisodeSort ?? DefaultUserSettings.rememberEpisodeSort,
+    ),
+  ),
+  name: 'rememberEpisodeSortProvider',
+);
+
 final librarySortAscendingProvider = Provider<bool>(
   (ref) => ref.watch(
     userSettingsProvider.select(
@@ -780,6 +811,15 @@ final downloadSortValueProvider = Provider<DownloadSort>(
     ),
   ),
   name: 'downloadSortValueProvider',
+);
+
+final podcastBadgeTypeProvider = Provider<PodcastBadgeType>(
+  (ref) => ref.watch(
+    userSettingsProvider.select(
+      (s) => s?.podcastBadgeType ?? DefaultUserSettings.podcastBadgeType,
+    ),
+  ),
+  name: 'podcastBadgeTypeProvider',
 );
 
 final fadeOnSleepProvider = Provider<bool>(

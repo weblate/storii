@@ -21,6 +21,15 @@ _LibraryItemsRequestParams _$LibraryItemsRequestParamsFromJson(
     json['collapseseries'],
     const BoolBinaryConverter().fromJson,
   ),
+  minified: _$JsonConverterFromJson<int, bool>(
+    json['minified'],
+    const BoolBinaryConverter().fromJson,
+  ),
+  include:
+      (json['include'] as List<dynamic>?)
+          ?.map((e) => $enumDecode(_$LibraryItemsIncludeOptionEnumMap, e))
+          .toList() ??
+      const [],
 );
 
 Map<String, dynamic> _$LibraryItemsRequestParamsToJson(
@@ -38,12 +47,21 @@ Map<String, dynamic> _$LibraryItemsRequestParamsToJson(
     instance.collapseSeries,
     const BoolBinaryConverter().toJson,
   ),
+  'minified': ?_$JsonConverterToJson<int, bool>(
+    instance.minified,
+    const BoolBinaryConverter().toJson,
+  ),
+  'include': ?includeListToString(instance.include),
 };
 
 Value? _$JsonConverterFromJson<Json, Value>(
   Object? json,
   Value? Function(Json json) fromJson,
 ) => json == null ? null : fromJson(json as Json);
+
+const _$LibraryItemsIncludeOptionEnumMap = {
+  LibraryItemsIncludeOption.numEpisodesIncomplete: 'numEpisodesIncomplete',
+};
 
 Json? _$JsonConverterToJson<Json, Value>(
   Value? value,

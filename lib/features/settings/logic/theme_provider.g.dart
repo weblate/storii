@@ -201,4 +201,4 @@ final class NowPlayingThemeColorProvider
 }
 
 String _$nowPlayingThemeColorHash() =>
-    r'b94b5e53c6de0404b5bf55d39caae891beee92b3';
+    r'21ce7a307db2b00d7d541b032b8a0db27363a9fa';

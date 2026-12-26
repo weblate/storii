@@ -33,6 +33,9 @@ const kDurationMd = Duration(milliseconds: 300);
 /// 400ms
 const kDurationLg = Duration(milliseconds: 400);
 
+/// 600ms
+const kDurationXl = Duration(milliseconds: 600);
+
 /// easeInOutCubic
 const kCurveStandard = Curves.easeInOutCubic;
 

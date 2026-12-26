@@ -23,6 +23,7 @@ _LibraryItem _$LibraryItemFromJson(Map<String, dynamic> json) => _LibraryItem(
   relPath: json['relPath'] as String? ?? '',
   isFile: json['isFile'] as bool? ?? false,
   size: (json['size'] as num?)?.toInt(),
+  numEpisodesIncomplete: (json['numEpisodesIncomplete'] as num?)?.toInt(),
   sequence: json['sequence'] as String?,
   seriesSequence: json['seriesSequence'] as String?,
   userMediaProgress: json['userMediaProgress'] == null
@@ -52,6 +53,7 @@ Map<String, dynamic> _$LibraryItemToJson(_LibraryItem instance) =>
       'relPath': instance.relPath,
       'isFile': instance.isFile,
       'size': ?instance.size,
+      'numEpisodesIncomplete': ?instance.numEpisodesIncomplete,
       'sequence': ?instance.sequence,
       'seriesSequence': ?instance.seriesSequence,
       'userMediaProgress': ?instance.userMediaProgress?.toJson(),

@@ -24,6 +24,7 @@ const playbackQueueBoxName = 'playback_queue_box_1';
 const logsBoxName = 'logs_box_1';
 const autoDeleteExclusionBoxName = 'auto_delete_exclusion_box';
 const equalizerBoxName = 'equalizer_box';
+const episodeSortFilterBoxName = 'episode_sort_filter_box';
 
 //* any new hive box should be added to this list
 final _knownNames = [
@@ -42,6 +43,7 @@ final _knownNames = [
   logsBoxName,
   autoDeleteExclusionBoxName,
   equalizerBoxName,
+  episodeSortFilterBoxName,
 ];
 
 const networkCacheDir = 'dio_cache';
@@ -84,6 +86,7 @@ Future<void> setupHive() async {
   );
   await Hive.openBox<bool>(autoDeleteExclusionBoxName);
   await Hive.openBox<String>(equalizerBoxName);
+  await Hive.openBox<String>(episodeSortFilterBoxName);
 
   // dio cache
   final dir = await getApplicationDocumentsDirectory();

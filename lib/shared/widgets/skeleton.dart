@@ -168,7 +168,7 @@ class _StackedImagesSkeleton extends StatelessWidget {
             const SkeletonBox(height: 16, width: 240, borderRadius: kRadiusXs),
             if (showSubtitle) ...[
               const SizedBox(height: 8),
-              const SkeletonBox(height: 10, width: 96, borderRadius: kRadiusXs),
+              const SkeletonBox(height: 9, width: 96, borderRadius: kRadiusXs),
             ],
           ],
         );

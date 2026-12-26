@@ -21,6 +21,10 @@ sealed class AppSettings with _$AppSettings {
 
     @Default(false) bool usePureBlack,
 
+    @ColorConverter() @Default(defaultCompletedColor) Color completedColor,
+
+    @ColorConverter() @Default(defaultInProgressColor) Color inProgressColor,
+
     UserDomain? currentUser,
 
     Uri? serverUrl,

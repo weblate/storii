@@ -1,20 +1,18 @@
-import 'dart:math' as math;
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:storii/api/abs/abs_api.dart';
+import 'package:storii/app/config/constants.dart';
 import 'package:storii/app/init.dart';
 import 'package:storii/app/providers/settings_provider.dart';
 import 'package:storii/features/player/logic/audio_providers.dart';
 import 'package:storii/features/player/logic/player_cover_geometry.dart';
-import 'package:storii/features/player/logic/player_providers.dart';
 import 'package:storii/features/player/logic/session_notifier.dart';
 import 'package:storii/features/player/ui/book_slider.dart';
 import 'package:storii/features/player/ui/button_layout_big.dart';
 import 'package:storii/features/player/ui/button_layout_compact.dart';
 import 'package:storii/features/player/ui/button_layout_default.dart';
 import 'package:storii/features/player/ui/full_player_actions.dart';
-import 'package:storii/features/player/ui/progress_label.dart';
-import 'package:storii/shared/helpers/abs_model_extensions.dart';
+import 'package:storii/features/player/ui/full_player_widgets.dart';
 
 class FullPlayer extends ConsumerWidget {
   const new({super.key, required this.expandFactor});
@@ -23,35 +21,10 @@ class FullPlayer extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
     final session = ref.watch(sessionProvider);
+    if (session == null) return const SizedBox.shrink();
 
-    if (session == null) {
-      return const SizedBox.shrink();
-    }
-
-    final currentChapter = ref.watch(currentChapterProvider).value;
-    final globalPosition =
-        ref.watch(globalPositionProvider).value ?? Duration.zero;
-
-    final localSpeed = ref.watch(localSpeedProvider);
-    final scaleTimeBySpeed = ref.watch(scaleTimeBySpeedProvider);
     final showCoverInFullPlayer = ref.watch(showCoverInFullPlayerProvider);
-
-    Duration scale(Duration d) => scaleTimeBySpeed
-        ? Duration(microseconds: (d.inMicroseconds / localSpeed).round())
-        : d;
-
-    final totalDuration = session.duration;
-    final remaining = scale(totalDuration - globalPosition);
-
-    final title = currentChapter?.title ?? session.displayTitle ?? l10n.noTitle;
-    final subtitle = currentChapter != null
-        ? session.displayTitle ?? l10n.noTitle
-        : session.displayAuthor ?? l10n.noAuthor;
-
-    final layout = ref.watch(playbackControlsLayoutProvider);
-
     final screen = MediaQuery.sizeOf(context);
     final isLandscape = screen.width > screen.height;
     final topInset = isLandscape
@@ -64,160 +37,132 @@ class FullPlayer extends ConsumerWidget {
       topInset: topInset,
     );
 
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        Widget scroll(double minHeight) => SingleChildScrollView(
-          child: ConstrainedBox(
-            constraints: BoxConstraints(minHeight: math.max(0, minHeight)),
-            child: Column(
-              mainAxisAlignment: .center,
-              children: [
-                Padding(
-                  padding: const .symmetric(horizontal: 24),
-                  child: Text(
-                    title,
-                    textAlign: .center,
-                    maxLines: 2,
-                    overflow: .ellipsis,
-                    style: theme.textTheme.titleLarge?.copyWith(fontSize: 22),
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Padding(
-                  padding: const .symmetric(horizontal: 24),
-                  child: Text(
-                    subtitle,
-                    style: theme.textTheme.titleSmall?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                    textAlign: .center,
-                    maxLines: 1,
-                    overflow: .ellipsis,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                const Padding(
-                  padding: .symmetric(horizontal: 24),
-                  child: BookSlider(),
-                ),
-                Directionality(
-                  textDirection: .ltr,
-                  child: switch (layout) {
-                    .defaultLayout => const ButtonLayoutDefault(),
-                    .compact => const ButtonLayoutCompact(),
-                    .big => const ButtonLayoutBig(),
-                  },
-                ),
-                const SizedBox(height: 8),
-                if (layout != .big) ...[
-                  FullPlayerActionsWidget(session),
-                  const SizedBox(height: 8),
-                ],
-                if (session.playMethod != null)
-                  Text(
-                    session.playMethod!.label,
-                    textAlign: .center,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: theme.colorScheme.outlineVariant,
-                      fontStyle: .italic,
-                    ),
-                  ),
-                SizedBox(height: MediaQuery.paddingOf(context).bottom),
-              ],
+    if (isLandscape) {
+      final statusBar = statusBarHeight(context);
+      return Row(
+        children: [
+          PlayerHeader(session, isVertical: true),
+          Expanded(
+            child: Padding(
+              padding: .only(
+                left: showCoverInFullPlayer ? size : 0,
+                top: statusBar,
+              ),
+              child: _PlayerBody(session),
             ),
           ),
-        );
+        ],
+      );
+    }
 
-        final progressLabel = ProgressLabel(
-          currentPosition: globalPosition,
-          totalDuration: totalDuration,
-          remaining: remaining,
-        );
-
-        if (isLandscape) {
-          final statusBar = statusBarHeight(context);
-          return Row(
-            children: [
-              _PlayerHeader(isVertical: true, progressLabel: progressLabel),
-              Expanded(
-                child: Padding(
-                  padding: .only(
-                    left: showCoverInFullPlayer ? size : 0,
-                    top: statusBar,
-                  ),
-                  child: scroll(
-                    constraints.maxHeight - statusBar - fullPlayerBottomPadding,
-                  ),
-                ),
-              ),
-            ],
-          );
-        }
-
-        return Column(
-          mainAxisAlignment: showCoverInFullPlayer ? .start : .center,
-          children: [
-            _PlayerHeader(progressLabel: progressLabel),
-            SizedBox(
-              height: showCoverInFullPlayer ? size + playerCoverContentGap : 0,
-            ),
-            Expanded(
-              child: scroll(
-                constraints.maxHeight -
-                    topInset -
-                    size -
-                    playerCoverContentGap -
-                    fullPlayerBottomPadding,
-              ),
-            ),
-          ],
-        );
-      },
+    return Column(
+      mainAxisAlignment: showCoverInFullPlayer ? .start : .center,
+      children: [
+        PlayerHeader(session),
+        SizedBox(height: showCoverInFullPlayer ? size : 0),
+        Expanded(child: _PlayerBody(session)),
+      ],
     );
   }
 }
 
-double fullPlayerTopInset(BuildContext context) =>
-    fullPlayerHeaderHeight + statusBarHeight(context);
+class _PlayerBody extends ConsumerWidget {
+  const new(this.session);
 
-double statusBarHeight(BuildContext context) =>
-    MediaQueryData.fromView(View.of(context)).padding.top;
-
-class _PlayerHeader extends ConsumerWidget {
-  const new({required this.progressLabel, this.isVertical = false});
-
-  final bool isVertical;
-  final Widget progressLabel;
+  final PlaybackSession session;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final collapseButton = IconButton(
-      tooltip: l10n.collapse,
-      onPressed: () => ref.read(playerModeProvider.notifier).toMini(),
-      icon: const Icon(Icons.keyboard_arrow_down),
-    );
-
-    final label = isVertical
-        ? RotatedBox(
-            quarterTurns: 3,
-            child: FittedBox(fit: .scaleDown, child: progressLabel),
-          )
-        : progressLabel;
-
-    return SizedBox(
-      width: isVertical ? fullPlayerHeaderHeight : null,
-      height: isVertical ? null : fullPlayerTopInset(context),
-      child: Padding(
-        padding: .only(top: statusBarHeight(context)),
-        child: Stack(
-          children: [
-            Positioned.fill(child: Center(child: label)),
-            Align(
-              alignment: isVertical ? .topCenter : .centerLeft,
-              child: collapseButton,
-            ),
-          ],
+    final theme = Theme.of(context);
+    final layout = ref.watch(playbackControlsLayoutProvider);
+    return Column(
+      children: [
+        Expanded(
+          child: CustomScrollView(
+            physics: const ClampingScrollPhysics(),
+            slivers: [
+              SliverFillRemaining(
+                hasScrollBody: false,
+                child: Column(
+                  children: [
+                    const Spacer(),
+                    _PlayerTitle(session),
+                    const Spacer(),
+                    const Padding(
+                      padding: .symmetric(horizontal: 24),
+                      child: BookSlider(),
+                    ),
+                    const Spacer(),
+                    Directionality(
+                      textDirection: .ltr,
+                      child: switch (layout) {
+                        .defaultLayout => const ButtonLayoutDefault(),
+                        .compact => const ButtonLayoutCompact(),
+                        .big => const ButtonLayoutBig(),
+                      },
+                    ),
+                    const Spacer(flex: 2),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
+        Container(
+          padding: .only(
+            bottom: MediaQuery.paddingOf(context).bottom + 12,
+            top: 12,
+          ),
+          decoration: BoxDecoration(
+            color: theme.colorScheme.surface.withValues(alpha: 0.6),
+            borderRadius: const .only(
+              topLeft: .circular(kRadiusXl),
+              topRight: .circular(kRadiusXl),
+            ),
+          ),
+          child: FullPlayerActionsWidget(session),
+        ),
+      ],
+    );
+  }
+}
+
+class _PlayerTitle extends ConsumerWidget {
+  const new(this.session);
+
+  final PlaybackSession session;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final currentChapter = ref.watch(currentChapterProvider).value;
+    final title = currentChapter?.title ?? session.displayTitle ?? l10n.noTitle;
+    final subtitle = currentChapter != null
+        ? session.displayTitle ?? l10n.noTitle
+        : session.displayAuthor ?? l10n.noAuthor;
+
+    return Padding(
+      padding: const .fromLTRB(24, 12, 24, 0),
+      child: Column(
+        spacing: 6,
+        children: [
+          Text(
+            title,
+            textAlign: .center,
+            maxLines: 2,
+            overflow: .ellipsis,
+            style: theme.textTheme.titleLarge?.copyWith(fontSize: 22),
+          ),
+          Text(
+            subtitle,
+            style: theme.textTheme.titleSmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+            textAlign: .center,
+            maxLines: 1,
+            overflow: .ellipsis,
+          ),
+        ],
       ),
     );
   }

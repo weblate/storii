@@ -140,6 +140,50 @@ enum DownloadSort implements Enum {
   };
 }
 
+enum PodcastBadgeType {
+  none,
+  total,
+  unfinished,
+  downloaded;
+
+  String get label => switch (this) {
+    .none => l10n.none,
+    .total => l10n.totalEpisodes,
+    .unfinished => l10n.unfinishedEpisodes,
+    .downloaded => l10n.downloadedEpisodes,
+  };
+}
+
+enum EpisodeSort {
+  published,
+  title,
+  seasonEpisode,
+  duration;
+
+  String get label => switch (this) {
+    .published => l10n.publishedDate,
+    .title => l10n.title,
+    .seasonEpisode => l10n.seasonEpisode,
+    .duration => l10n.duration,
+  };
+}
+
+enum EpisodeFilter {
+  all,
+  incomplete,
+  inProgress,
+  completed,
+  downloaded;
+
+  String get label => switch (this) {
+    .all => l10n.all,
+    .incomplete => l10n.inComplete,
+    .inProgress => l10n.inProgress,
+    .completed => l10n.completed,
+    .downloaded => l10n.downloaded,
+  };
+}
+
 enum FilterAudiobooks {
   genre,
   tag,

@@ -3,10 +3,12 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:storii/app/config/router.dart';
 import 'package:storii/app/init.dart';
+import 'package:storii/features/settings/logic/settings_index.dart';
 import 'package:storii/features/settings/ui/downloads/auto_delete_tile.dart';
 import 'package:storii/features/settings/ui/downloads/parallel_downloads_tile.dart';
 import 'package:storii/features/settings/ui/downloads/storage_tile.dart';
 import 'package:storii/features/settings/ui/downloads/unmetered_only_tile.dart';
+import 'package:storii/features/settings/ui/settings_flash_tile.dart';
 import 'package:storii/features/settings/ui/settings_reset_button.dart';
 
 class DownloadsSettingsTile extends StatelessWidget {
@@ -25,11 +27,31 @@ class DownloadsSettingsTile extends StatelessWidget {
   }
 }
 
-class DownloadsSettingsScreen extends ConsumerWidget {
-  const new({super.key});
+class DownloadsSettingsScreen extends ConsumerStatefulWidget {
+  final SettingId? targetId;
+
+  const new({super.key, this.targetId});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<DownloadsSettingsScreen> createState() =>
+      _DownloadsSettingsScreenState();
+}
+
+class _DownloadsSettingsScreenState
+    extends ConsumerState<DownloadsSettingsScreen> {
+  final _targetKey = GlobalKey();
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      scrollToTarget(_targetKey);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
@@ -44,14 +66,36 @@ class DownloadsSettingsScreen extends ConsumerWidget {
         ),
         actions: const [SettingsResetButton(category: .downloads)],
       ),
-      body: ListView(
-        children: const [
-          UnmeteredOnlyTile(),
-          ParallelDownloadsTile(),
-          AutoDeleteTile(),
-          AutoDeleteDelayTile(),
-          StorageTile(),
-        ],
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            FlashTile(
+              isTarget: widget.targetId == .downloadsAvoidMobileData,
+              targetKey: _targetKey,
+              child: const UnmeteredOnlyTile(),
+            ),
+            FlashTile(
+              isTarget: widget.targetId == .downloadsConcurrentDownloads,
+              targetKey: _targetKey,
+              child: const ParallelDownloadsTile(),
+            ),
+            FlashTile(
+              isTarget: widget.targetId == .downloadsAutoDelete,
+              targetKey: _targetKey,
+              child: const AutoDeleteTile(),
+            ),
+            FlashTile(
+              isTarget: widget.targetId == .downloadsDeleteDelay,
+              targetKey: _targetKey,
+              child: const AutoDeleteDelayTile(),
+            ),
+            FlashTile(
+              isTarget: widget.targetId == .downloadsStorage,
+              targetKey: _targetKey,
+              child: const StorageTile(),
+            ),
+          ],
+        ),
       ),
     );
   }

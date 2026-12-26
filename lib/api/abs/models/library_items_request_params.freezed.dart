@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$LibraryItemsRequestParams {
 
- int get limit; int get page; String? get sort;@BoolBinaryConverter() bool? get desc;@FilterConverter() Filter? get filter;@BoolBinaryConverter()@JsonKey(name: 'collapseseries') bool? get collapseSeries;
+ int get limit; int get page; String? get sort;@BoolBinaryConverter() bool? get desc;@FilterConverter() Filter? get filter;@BoolBinaryConverter()@JsonKey(name: 'collapseseries') bool? get collapseSeries;@BoolBinaryConverter() bool? get minified;@includeListToJson List<LibraryItemsIncludeOption> get include;
 /// Create a copy of LibraryItemsRequestParams
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $LibraryItemsRequestParamsCopyWith<LibraryItemsRequestParams> get copyWith => _$
 @override
 bool operator ==(Object other) {
   final _this = this as LibraryItemsRequestParams;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LibraryItemsRequestParams&&(identical(other.limit, _this.limit) || other.limit == _this.limit)&&(identical(other.page, _this.page) || other.page == _this.page)&&(identical(other.sort, _this.sort) || other.sort == _this.sort)&&(identical(other.desc, _this.desc) || other.desc == _this.desc)&&(identical(other.filter, _this.filter) || other.filter == _this.filter)&&(identical(other.collapseSeries, _this.collapseSeries) || other.collapseSeries == _this.collapseSeries));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LibraryItemsRequestParams&&(identical(other.limit, _this.limit) || other.limit == _this.limit)&&(identical(other.page, _this.page) || other.page == _this.page)&&(identical(other.sort, _this.sort) || other.sort == _this.sort)&&(identical(other.desc, _this.desc) || other.desc == _this.desc)&&(identical(other.filter, _this.filter) || other.filter == _this.filter)&&(identical(other.collapseSeries, _this.collapseSeries) || other.collapseSeries == _this.collapseSeries)&&(identical(other.minified, _this.minified) || other.minified == _this.minified)&&const DeepCollectionEquality().equals(other.include, _this.include));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as LibraryItemsRequestParams;
-  return Object.hash(runtimeType,_this.limit,_this.page,_this.sort,_this.desc,_this.filter,_this.collapseSeries);
+  return Object.hash(runtimeType,_this.limit,_this.page,_this.sort,_this.desc,_this.filter,_this.collapseSeries,_this.minified,const DeepCollectionEquality().hash(_this.include));
 }
 
 @override
 String toString() {
   final _this = this as LibraryItemsRequestParams;
-  return 'LibraryItemsRequestParams(limit: ${_this.limit}, page: ${_this.page}, sort: ${_this.sort}, desc: ${_this.desc}, filter: ${_this.filter}, collapseSeries: ${_this.collapseSeries})';
+  return 'LibraryItemsRequestParams(limit: ${_this.limit}, page: ${_this.page}, sort: ${_this.sort}, desc: ${_this.desc}, filter: ${_this.filter}, collapseSeries: ${_this.collapseSeries}, minified: ${_this.minified}, include: ${_this.include})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $LibraryItemsRequestParamsCopyWith<$Res>  {
   factory $LibraryItemsRequestParamsCopyWith(LibraryItemsRequestParams value, $Res Function(LibraryItemsRequestParams) _then) = _$LibraryItemsRequestParamsCopyWithImpl;
 @useResult
 $Res call({
- int limit, int page, String? sort,@BoolBinaryConverter() bool? desc,@FilterConverter() Filter? filter,@BoolBinaryConverter()@JsonKey(name: 'collapseseries') bool? collapseSeries
+ int limit, int page, String? sort,@BoolBinaryConverter() bool? desc,@FilterConverter() Filter? filter,@BoolBinaryConverter()@JsonKey(name: 'collapseseries') bool? collapseSeries,@BoolBinaryConverter() bool? minified,@includeListToJson List<LibraryItemsIncludeOption> include
 });
 
 
@@ -71,7 +71,7 @@ class _$LibraryItemsRequestParamsCopyWithImpl<$Res>
 
 /// Create a copy of LibraryItemsRequestParams
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? limit = null,Object? page = null,Object? sort = freezed,Object? desc = freezed,Object? filter = freezed,Object? collapseSeries = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? limit = null,Object? page = null,Object? sort = freezed,Object? desc = freezed,Object? filter = freezed,Object? collapseSeries = freezed,Object? minified = freezed,Object? include = null,}) {
   return _then(LibraryItemsRequestParams(
 limit: null == limit ? _self.limit : limit // ignore: cast_nullable_to_non_nullable
 as int,page: null == page ? _self.page : page // ignore: cast_nullable_to_non_nullable
@@ -79,7 +79,9 @@ as int,sort: freezed == sort ? _self.sort : sort // ignore: cast_nullable_to_non
 as String?,desc: freezed == desc ? _self.desc : desc // ignore: cast_nullable_to_non_nullable
 as bool?,filter: freezed == filter ? _self.filter : filter // ignore: cast_nullable_to_non_nullable
 as Filter?,collapseSeries: freezed == collapseSeries ? _self.collapseSeries : collapseSeries // ignore: cast_nullable_to_non_nullable
-as bool?,
+as bool?,minified: freezed == minified ? _self.minified : minified // ignore: cast_nullable_to_non_nullable
+as bool?,include: null == include ? _self.include : include // ignore: cast_nullable_to_non_nullable
+as List<LibraryItemsIncludeOption>,
   ));
 }
 
@@ -164,10 +166,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int limit,  int page,  String? sort, @BoolBinaryConverter()  bool? desc, @FilterConverter()  Filter? filter, @BoolBinaryConverter()@JsonKey(name: 'collapseseries')  bool? collapseSeries)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int limit,  int page,  String? sort, @BoolBinaryConverter()  bool? desc, @FilterConverter()  Filter? filter, @BoolBinaryConverter()@JsonKey(name: 'collapseseries')  bool? collapseSeries, @BoolBinaryConverter()  bool? minified, @includeListToJson  List<LibraryItemsIncludeOption> include)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _LibraryItemsRequestParams() when $default != null:
-return $default(_that.limit,_that.page,_that.sort,_that.desc,_that.filter,_that.collapseSeries);case _:
+return $default(_that.limit,_that.page,_that.sort,_that.desc,_that.filter,_that.collapseSeries,_that.minified,_that.include);case _:
   return orElse();
 
 }
@@ -185,10 +187,10 @@ return $default(_that.limit,_that.page,_that.sort,_that.desc,_that.filter,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int limit,  int page,  String? sort, @BoolBinaryConverter()  bool? desc, @FilterConverter()  Filter? filter, @BoolBinaryConverter()@JsonKey(name: 'collapseseries')  bool? collapseSeries)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int limit,  int page,  String? sort, @BoolBinaryConverter()  bool? desc, @FilterConverter()  Filter? filter, @BoolBinaryConverter()@JsonKey(name: 'collapseseries')  bool? collapseSeries, @BoolBinaryConverter()  bool? minified, @includeListToJson  List<LibraryItemsIncludeOption> include)  $default,) {final _that = this;
 switch (_that) {
 case _LibraryItemsRequestParams():
-return $default(_that.limit,_that.page,_that.sort,_that.desc,_that.filter,_that.collapseSeries);case _:
+return $default(_that.limit,_that.page,_that.sort,_that.desc,_that.filter,_that.collapseSeries,_that.minified,_that.include);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -205,10 +207,10 @@ return $default(_that.limit,_that.page,_that.sort,_that.desc,_that.filter,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int limit,  int page,  String? sort, @BoolBinaryConverter()  bool? desc, @FilterConverter()  Filter? filter, @BoolBinaryConverter()@JsonKey(name: 'collapseseries')  bool? collapseSeries)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int limit,  int page,  String? sort, @BoolBinaryConverter()  bool? desc, @FilterConverter()  Filter? filter, @BoolBinaryConverter()@JsonKey(name: 'collapseseries')  bool? collapseSeries, @BoolBinaryConverter()  bool? minified, @includeListToJson  List<LibraryItemsIncludeOption> include)?  $default,) {final _that = this;
 switch (_that) {
 case _LibraryItemsRequestParams() when $default != null:
-return $default(_that.limit,_that.page,_that.sort,_that.desc,_that.filter,_that.collapseSeries);case _:
+return $default(_that.limit,_that.page,_that.sort,_that.desc,_that.filter,_that.collapseSeries,_that.minified,_that.include);case _:
   return null;
 
 }
@@ -220,7 +222,7 @@ return $default(_that.limit,_that.page,_that.sort,_that.desc,_that.filter,_that.
 @JsonSerializable()
 
 class _LibraryItemsRequestParams extends LibraryItemsRequestParams {
-  const _LibraryItemsRequestParams({this.limit = 0, this.page = 0, this.sort, @BoolBinaryConverter() this.desc, @FilterConverter() this.filter, @BoolBinaryConverter()@JsonKey(name: 'collapseseries') this.collapseSeries}): super._();
+  const _LibraryItemsRequestParams({this.limit = 0, this.page = 0, this.sort, @BoolBinaryConverter() this.desc, @FilterConverter() this.filter, @BoolBinaryConverter()@JsonKey(name: 'collapseseries') this.collapseSeries, @BoolBinaryConverter() this.minified, @includeListToJson  List<LibraryItemsIncludeOption> include = const []}): _include = include,super._();
   factory _LibraryItemsRequestParams.fromJson(Map<String, dynamic> json) => _$LibraryItemsRequestParamsFromJson(json);
 
 @override@JsonKey() final  int limit;
@@ -229,6 +231,14 @@ class _LibraryItemsRequestParams extends LibraryItemsRequestParams {
 @override@BoolBinaryConverter() final  bool? desc;
 @override@FilterConverter() final  Filter? filter;
 @override@BoolBinaryConverter()@JsonKey(name: 'collapseseries') final  bool? collapseSeries;
+@override@BoolBinaryConverter() final  bool? minified;
+ final  List<LibraryItemsIncludeOption> _include;
+@override@includeListToJson List<LibraryItemsIncludeOption> get include {
+  if (_include is EqualUnmodifiableListView) return _include;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_include);
+}
+
 
 /// Create a copy of LibraryItemsRequestParams
 /// with the given fields replaced by the non-null parameter values.
@@ -243,18 +253,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LibraryItemsRequestParams&&(identical(other.limit, limit) || other.limit == limit)&&(identical(other.page, page) || other.page == page)&&(identical(other.sort, sort) || other.sort == sort)&&(identical(other.desc, desc) || other.desc == desc)&&(identical(other.filter, filter) || other.filter == filter)&&(identical(other.collapseSeries, collapseSeries) || other.collapseSeries == collapseSeries));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LibraryItemsRequestParams&&(identical(other.limit, limit) || other.limit == limit)&&(identical(other.page, page) || other.page == page)&&(identical(other.sort, sort) || other.sort == sort)&&(identical(other.desc, desc) || other.desc == desc)&&(identical(other.filter, filter) || other.filter == filter)&&(identical(other.collapseSeries, collapseSeries) || other.collapseSeries == collapseSeries)&&(identical(other.minified, minified) || other.minified == minified)&&const DeepCollectionEquality().equals(other.include, _include));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,limit,page,sort,desc,filter,collapseSeries);
+    return Object.hash(runtimeType,limit,page,sort,desc,filter,collapseSeries,minified,const DeepCollectionEquality().hash(_include));
 }
 
 @override
 String toString() {
-    return 'LibraryItemsRequestParams(limit: $limit, page: $page, sort: $sort, desc: $desc, filter: $filter, collapseSeries: $collapseSeries)';
+    return 'LibraryItemsRequestParams(limit: $limit, page: $page, sort: $sort, desc: $desc, filter: $filter, collapseSeries: $collapseSeries, minified: $minified, include: $include)';
 }
 
 
@@ -265,7 +275,7 @@ abstract mixin class _$LibraryItemsRequestParamsCopyWith<$Res> implements $Libra
   factory _$LibraryItemsRequestParamsCopyWith(_LibraryItemsRequestParams value, $Res Function(_LibraryItemsRequestParams) _then) = __$LibraryItemsRequestParamsCopyWithImpl;
 @override @useResult
 $Res call({
- int limit, int page, String? sort,@BoolBinaryConverter() bool? desc,@FilterConverter() Filter? filter,@BoolBinaryConverter()@JsonKey(name: 'collapseseries') bool? collapseSeries
+ int limit, int page, String? sort,@BoolBinaryConverter() bool? desc,@FilterConverter() Filter? filter,@BoolBinaryConverter()@JsonKey(name: 'collapseseries') bool? collapseSeries,@BoolBinaryConverter() bool? minified,@includeListToJson List<LibraryItemsIncludeOption> include
 });
 
 
@@ -282,7 +292,7 @@ class __$LibraryItemsRequestParamsCopyWithImpl<$Res>
 
 /// Create a copy of LibraryItemsRequestParams
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? limit = null,Object? page = null,Object? sort = freezed,Object? desc = freezed,Object? filter = freezed,Object? collapseSeries = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? limit = null,Object? page = null,Object? sort = freezed,Object? desc = freezed,Object? filter = freezed,Object? collapseSeries = freezed,Object? minified = freezed,Object? include = null,}) {
   return _then(_LibraryItemsRequestParams(
 limit: null == limit ? _self.limit : limit // ignore: cast_nullable_to_non_nullable
 as int,page: null == page ? _self.page : page // ignore: cast_nullable_to_non_nullable
@@ -290,7 +300,9 @@ as int,sort: freezed == sort ? _self.sort : sort // ignore: cast_nullable_to_non
 as String?,desc: freezed == desc ? _self.desc : desc // ignore: cast_nullable_to_non_nullable
 as bool?,filter: freezed == filter ? _self.filter : filter // ignore: cast_nullable_to_non_nullable
 as Filter?,collapseSeries: freezed == collapseSeries ? _self.collapseSeries : collapseSeries // ignore: cast_nullable_to_non_nullable
-as bool?,
+as bool?,minified: freezed == minified ? _self.minified : minified // ignore: cast_nullable_to_non_nullable
+as bool?,include: null == include ? _self._include : include // ignore: cast_nullable_to_non_nullable
+as List<LibraryItemsIncludeOption>,
   ));
 }
 

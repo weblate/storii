@@ -73,13 +73,10 @@ class _EmptyStateState extends State<EmptyState> {
             else
               Text(
                 widget.subtitle!,
-                textAlign: TextAlign.center,
+                textAlign: .center,
                 style: theme.textTheme.titleMedium,
               ),
-            if (widget.action != null) ...[
-              const SizedBox(height: 24),
-              widget.action!,
-            ],
+            ?widget.action,
           ],
         ),
       ),

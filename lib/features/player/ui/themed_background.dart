@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:storii/app/config/constants.dart';
 import 'package:storii/app/providers/settings_provider.dart';
 import 'package:storii/features/library/logic/cover_url_provider.dart';
+import 'package:storii/features/player/logic/player_theme.dart';
 import 'package:storii/features/player/logic/session_notifier.dart';
 import 'package:storii/features/settings/logic/app_cache.dart';
 
@@ -17,6 +18,7 @@ class ThemedBackground extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final backgroundTheme = ref.watch(playerBackgroundThemeProvider);
     final scheme = Theme.of(context).colorScheme;
+    final dominantColor = ref.watch(playerDominantColorProvider);
 
     final itemId = ref.watch(sessionProvider.select((s) => s?.libraryItemId));
     String? coverUrl;
@@ -24,16 +26,22 @@ class ThemedBackground extends ConsumerWidget {
       coverUrl = ref.watch(coverUrlProvider(itemId, type: .item, width: 600));
     }
 
+    final gradientColors = [?dominantColor, scheme.surface];
+
     final decoration = switch (backgroundTheme) {
       .none => BoxDecoration(color: scheme.surface),
-      .colored => BoxDecoration(color: scheme.surface),
+      .colored => BoxDecoration(
+        color: dominantColor != null
+            ? dominantColor.withValues(alpha: 0.2)
+            : scheme.surface,
+      ),
       .gradient => BoxDecoration(
         gradient: miniplayer
-            ? LinearGradient(colors: [scheme.primaryContainer, scheme.surface])
+            ? LinearGradient(colors: gradientColors)
             : LinearGradient(
                 begin: .topCenter,
                 end: .bottomCenter,
-                colors: [scheme.primaryContainer, scheme.surface],
+                colors: gradientColors,
               ),
       ),
       .blur => BoxDecoration(

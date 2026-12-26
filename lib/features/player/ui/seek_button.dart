@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:storii/app/config/constants.dart';
+import 'package:storii/app/init.dart';
 import 'package:storii/app/providers/settings_provider.dart';
 import 'package:storii/features/player/logic/audio_providers.dart';
 import 'package:storii/features/player/logic/player_theme.dart';
@@ -17,35 +18,38 @@ class AppSeekButton extends ConsumerWidget {
     final skipBackward = ref.watch(skipBackwardProvider);
     final skipDuration = isForward ? skipForward : skipBackward;
 
-    return Material(
-      color: Colors.transparent,
-      borderRadius: .circular(80),
-      child: InkWell(
+    return Semantics(
+      label: isForward ? l10n.skipForward : l10n.skipBack,
+      child: Material(
+        color: Colors.transparent,
         borderRadius: .circular(80),
-        onTap: () {
-          if (isForward) {
-            audioHandler.fastForward();
-          } else {
-            audioHandler.rewind();
-          }
-        },
-        child: Padding(
-          padding: const .all(8),
-          child: Stack(
-            alignment: .center,
-            children: [
-              Transform.flip(
-                flipX: isForward,
-                child: Icon(Icons.replay, size: 40, color: scheme.onSurface),
-              ),
-              Padding(
-                padding: const .only(top: 4),
-                child: Text(
-                  _getDurationLabel(skipDuration),
-                  style: const TextStyle(fontSize: 12, fontWeight: .bold),
+        child: InkWell(
+          borderRadius: .circular(80),
+          onTap: () {
+            if (isForward) {
+              audioHandler.fastForward();
+            } else {
+              audioHandler.rewind();
+            }
+          },
+          child: Padding(
+            padding: const .all(8),
+            child: Stack(
+              alignment: .center,
+              children: [
+                Transform.flip(
+                  flipX: isForward,
+                  child: Icon(Icons.replay, size: 40, color: scheme.onSurface),
                 ),
-              ),
-            ],
+                Padding(
+                  padding: const .only(top: 4),
+                  child: Text(
+                    _getDurationLabel(skipDuration),
+                    style: const TextStyle(fontSize: 12, fontWeight: .bold),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -75,7 +79,7 @@ class AppSeekButtonBig extends ConsumerWidget {
     final scheme = Theme.of(context).colorScheme;
 
     return Material(
-      color: scheme.surfaceContainerHighest.withValues(alpha: 0.4),
+      color: Colors.transparent,
       shape: RoundedRectangleBorder(borderRadius: .circular(kRadius)),
       clipBehavior: .antiAlias,
       child: InkWell(

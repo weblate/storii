@@ -12,11 +12,8 @@ class PlayButton extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final isPlaying = ref.watch(isPlayingProvider);
     final playbackStatus = ref.watch(playbackStatusProvider).value;
-
     final scheme = Theme.of(context).colorScheme;
     final iconColor = scheme.onInverseSurface;
-
-    final isWide = isPlaying || playbackStatus == .buffering;
 
     return InkWell(
       splashFactory: NoSplash.splashFactory,
@@ -29,11 +26,11 @@ class PlayButton extends ConsumerWidget {
       child: AnimatedContainer(
         duration: kDurationMd,
         curve: Curves.easeIn,
-        width: isWide ? 110.0 : 80.0,
+        width: 80,
         height: 80,
         decoration: BoxDecoration(
           color: scheme.inverseSurface,
-          borderRadius: .circular(isPlaying ? 30 : 40),
+          borderRadius: .circular(40),
         ),
         child: Center(
           child: AnimatedSwitcher(
@@ -50,19 +47,19 @@ class PlayButton extends ConsumerWidget {
               .completed => Icon(
                 Icons.replay_rounded,
                 key: ValueKey(playbackStatus),
-                size: 36,
+                size: 45,
                 color: iconColor,
               ),
               .error => Icon(
                 Icons.error_outline_rounded,
                 key: ValueKey(playbackStatus),
-                size: 36,
+                size: 45,
                 color: scheme.error,
               ),
               _ => Icon(
                 isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
                 key: ValueKey(isPlaying),
-                size: 36,
+                size: 45,
                 color: iconColor,
               ),
             },

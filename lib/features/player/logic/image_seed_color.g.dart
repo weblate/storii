@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'dominant_color.dart';
+part of 'image_seed_color.dart';
 
 // **************************************************************************
 // RiverpodGenerator
@@ -8,34 +8,30 @@ part of 'dominant_color.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// getting dominant [Color] of an image via histogram/bucketing approach
 
-@ProviderFor(dominantColor)
-final dominantColorProvider = DominantColorFamily._();
+@ProviderFor(imageSeedColor)
+final imageSeedColorProvider = ImageSeedColorFamily._();
 
-/// getting dominant [Color] of an image via histogram/bucketing approach
-
-final class DominantColorProvider
+final class ImageSeedColorProvider
     extends $FunctionalProvider<AsyncValue<Color?>, Color?, FutureOr<Color?>>
     with $FutureModifier<Color?>, $FutureProvider<Color?> {
-  /// getting dominant [Color] of an image via histogram/bucketing approach
-  DominantColorProvider._({
-    required DominantColorFamily super.from,
+  ImageSeedColorProvider._({
+    required ImageSeedColorFamily super.from,
     required String super.argument,
   }) : super(
          retry: null,
-         name: r'dominantColorProvider',
+         name: r'imageSeedColorProvider',
          isAutoDispose: true,
          dependencies: null,
          $allTransitiveDependencies: null,
        );
 
   @override
-  String debugGetCreateSourceHash() => _$dominantColorHash();
+  String debugGetCreateSourceHash() => _$imageSeedColorHash();
 
   @override
   String toString() {
-    return r'dominantColorProvider'
+    return r'imageSeedColorProvider'
         ''
         '($argument)';
   }
@@ -48,12 +44,12 @@ final class DominantColorProvider
   @override
   FutureOr<Color?> create(Ref ref) {
     final argument = this.argument as String;
-    return dominantColor(ref, argument);
+    return imageSeedColor(ref, argument);
   }
 
   @override
   bool operator ==(Object other) {
-    return other is DominantColorProvider && other.argument == argument;
+    return other is ImageSeedColorProvider && other.argument == argument;
   }
 
   @override
@@ -62,26 +58,22 @@ final class DominantColorProvider
   }
 }
 
-String _$dominantColorHash() => r'6187ec7b67dea7bc65a0bf7b75c5511017783084';
+String _$imageSeedColorHash() => r'ea38ea97d9621af0b46955adffb7a84a44213cc6';
 
-/// getting dominant [Color] of an image via histogram/bucketing approach
-
-final class DominantColorFamily extends $Family
+final class ImageSeedColorFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<Color?>, String> {
-  DominantColorFamily._()
+  ImageSeedColorFamily._()
     : super(
         retry: null,
-        name: r'dominantColorProvider',
+        name: r'imageSeedColorProvider',
         dependencies: null,
         $allTransitiveDependencies: null,
         isAutoDispose: true,
       );
 
-  /// getting dominant [Color] of an image via histogram/bucketing approach
-
-  DominantColorProvider call(String coverUrl) =>
-      DominantColorProvider._(argument: coverUrl, from: this);
+  ImageSeedColorProvider call(String coverUrl) =>
+      ImageSeedColorProvider._(argument: coverUrl, from: this);
 
   @override
-  String toString() => r'dominantColorProvider';
+  String toString() => r'imageSeedColorProvider';
 }

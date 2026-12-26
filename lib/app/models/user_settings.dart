@@ -33,6 +33,7 @@ class DefaultUserSettings {
   static const marqueeSpeed = 40.0;
   static const stackedImagesVisible = 4;
   static const rememberSort = true;
+  static const rememberEpisodeSort = true;
   static const librarySortAscending = true;
   static const authorSortAscending = true;
   static const seriesSortAscending = true;
@@ -42,6 +43,7 @@ class DefaultUserSettings {
   static const AuthorSort authorSortValue = .name;
   static const SeriesSort seriesSortValue = .name;
   static const DownloadSort downloadSortValue = .added;
+  static const PodcastBadgeType podcastBadgeType = .unfinished;
   static const fadeOnSleep = true;
   static const fadeOnSleepDuration = Duration(minutes: 1);
   static const fadeOnSleepMinVolume = 0.2;
@@ -78,7 +80,7 @@ class DefaultUserSettings {
   static const libraryPageSize = 60;
   static const seriesPageSize = 20;
   static const imageMaxSize = 180.0;
-  static const stackedImagesCardMaxWidth = 400.0;
+  static const stackedImagesCardMaxWidth = 360.0;
   static const listViewImageSize = 72.0;
   static const isSleepWindowOn = false;
   static const sleepWindow = (1320, 360);
@@ -154,6 +156,8 @@ sealed class UserSettings with _$UserSettings {
 
     @Default(DefaultUserSettings.rememberSort) bool rememberSort,
 
+    @Default(DefaultUserSettings.rememberEpisodeSort) bool rememberEpisodeSort,
+
     @Default(DefaultUserSettings.librarySortAscending)
     bool librarySortAscending,
 
@@ -175,6 +179,9 @@ sealed class UserSettings with _$UserSettings {
 
     @Default(DefaultUserSettings.downloadSortValue)
     DownloadSort downloadSortValue,
+
+    @Default(DefaultUserSettings.podcastBadgeType)
+    PodcastBadgeType podcastBadgeType,
 
     @Default(DefaultUserSettings.fadeOnSleep) bool fadeOnSleep,
 

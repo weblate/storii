@@ -1,18 +1,25 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:storii/app/init.dart';
+import 'package:storii/app/models/enums.dart';
 import 'package:storii/features/item/logic/episode_filter_provider.dart';
 import 'package:storii/shared/widgets/app_bottom_sheet.dart';
 
 class EpisodeListHeader extends ConsumerWidget {
-  const new({super.key, required this.episodeCount, required this.totalCount});
+  const new({
+    super.key,
+    required this.episodeCount,
+    required this.totalCount,
+    required this.itemId,
+  });
 
   final int episodeCount;
   final int totalCount;
+  final String itemId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final filter = ref.watch(episodeFilterProvider).filter;
+    final filter = ref.watch(episodeFilterProvider(itemId)).filter;
     final scheme = Theme.of(context).colorScheme;
 
     return Padding(
@@ -69,11 +76,11 @@ class EpisodeListHeader extends ConsumerWidget {
           return RadioGroup(
             onChanged: (v) {
               if (v != null) {
-                ref.read(episodeFilterProvider.notifier).setFilter(v);
+                ref.read(episodeFilterProvider(itemId).notifier).setFilter(v);
               }
               Navigator.pop(context);
             },
-            groupValue: ref.watch(episodeFilterProvider).filter,
+            groupValue: ref.watch(episodeFilterProvider(itemId)).filter,
             child: Column(
               mainAxisSize: .min,
               children: EpisodeFilter.values.map((f) {
@@ -95,8 +102,8 @@ class EpisodeListHeader extends ConsumerWidget {
       title: l10n.sort,
       body: Consumer(
         builder: (context, ref, _) {
-          final current = ref.watch(episodeFilterProvider);
-          final notifier = ref.read(episodeFilterProvider.notifier);
+          final current = ref.watch(episodeFilterProvider(itemId));
+          final notifier = ref.read(episodeFilterProvider(itemId).notifier);
           return Column(
             mainAxisSize: .min,
             children: EpisodeSort.values.map((s) {

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:storii/app/config/constants.dart';
 import 'package:storii/app/init.dart';
+import 'package:storii/app/providers/settings_provider.dart';
 import 'package:storii/features/library/ui/image_widget.dart';
 import 'package:storii/features/player/logic/audio_providers.dart';
 import 'package:storii/features/player/logic/session_notifier.dart';
@@ -20,18 +21,53 @@ class PlayerCover extends ConsumerWidget {
       sessionProvider.select((s) => s?.libraryItemId),
     );
     final imageRadius = lerpDouble(4, kRadius, expandFactor)!;
-    final ignoring = expandFactor < 0.9;
+    final isFull = expandFactor >= 1.0;
     final isPlaying = ref.watch(isPlayingProvider);
+    final scheme = Theme.of(context).colorScheme;
+    final layout = ref.watch(playbackControlsLayoutProvider);
 
     return Semantics(
-      label: ignoring ? null : (isPlaying ? l10n.pause : l10n.play),
+      label: isFull ? (isPlaying ? l10n.pause : l10n.play) : null,
       child: GestureDetector(
-        onTap: ignoring ? null : audioHandler.togglePlay,
+        onTap: isFull ? audioHandler.togglePlay : null,
         child: Material(
           borderRadius: .circular(imageRadius),
           clipBehavior: .hardEdge,
           child: libraryItemId != null
-              ? ImageWidget(id: libraryItemId, type: .item, isRaw: true)
+              ? Stack(
+                  alignment: .center,
+                  children: [
+                    Positioned.fill(
+                      child: ImageWidget(
+                        id: libraryItemId,
+                        type: .item,
+                        isRaw: true,
+                      ),
+                    ),
+                    if (layout == .compact && isFull)
+                      DecoratedBox(
+                        decoration: BoxDecoration(
+                          shape: .circle,
+                          color: scheme.surface.withValues(alpha: 0.3),
+                          border: .all(
+                            color: scheme.onSurface.withValues(alpha: 0.1),
+                            width: 1,
+                          ),
+                        ),
+                        child: SizedBox(
+                          width: 64,
+                          height: 64,
+                          child: Icon(
+                            isPlaying
+                                ? Icons.pause_rounded
+                                : Icons.play_arrow_rounded,
+                            size: 36,
+                            color: scheme.onSurface.withValues(alpha: 0.8),
+                          ),
+                        ),
+                      ),
+                  ],
+                )
               : const PlaceholderImage(),
         ),
       ),

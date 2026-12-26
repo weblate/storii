@@ -10,6 +10,7 @@ import 'package:storii/features/player/logic/player_theme.dart';
 import 'package:storii/features/player/logic/sleep_shake_consumer.dart';
 import 'package:storii/features/player/ui/book_slider.dart';
 import 'package:storii/features/player/ui/full_player.dart';
+import 'package:storii/features/player/ui/full_player_widgets.dart';
 import 'package:storii/features/player/ui/mini_player.dart';
 import 'package:storii/features/player/ui/player_builder.dart';
 import 'package:storii/features/player/ui/player_cover.dart';
@@ -54,7 +55,7 @@ class PlayerScreen extends ConsumerWidget {
     final showCoverInFullPlayer = ref.watch(showCoverInFullPlayerProvider);
 
     const miniInterval = Interval(0, 0.3);
-    const fullInterval = Interval(0.6, 1);
+    const fullInterval = Interval(0.4, 1);
 
     return PlayerBuilder(
       maxHeight: screen.height,
@@ -77,7 +78,7 @@ class PlayerScreen extends ConsumerWidget {
           child: Stack(
             children: [
               const Positioned.fill(child: ThemedBackground()),
-              if (f > 0.5)
+              if (f > 0.4)
                 Positioned.fill(
                   child: Opacity(
                     opacity: fullOpacity,

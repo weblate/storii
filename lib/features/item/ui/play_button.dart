@@ -42,14 +42,33 @@ class PlayButton extends ConsumerWidget {
     if (isPodcast) {
       label = isPlaying ? l10n.pause : l10n.play;
       if (!isCurrentItem) {
-        final unfinished = item.episodes.where(
-          (e) =>
-              ref
-                  .watch(mediaProgressFromMapProvider(item.id, e.id))
-                  .value
-                  ?.isFinished !=
-              true,
-        );
+        final unfinished = item.episodes
+            .where(
+              (e) =>
+                  ref
+                      .watch(mediaProgressFromMapProvider(item.id, e.id))
+                      .value
+                      ?.isFinished !=
+                  true,
+            )
+            .toList();
+
+        if (item.isSerial) {
+          unfinished.sort((a, b) {
+            final cmp = (a.index ?? 999999).compareTo(b.index ?? 999999);
+            if (cmp != 0) return cmp;
+            return a.addedAt.compareTo(b.addedAt);
+          });
+        } else {
+          unfinished.sort((a, b) {
+            final cmp = b.addedAt.compareTo(a.addedAt);
+            if (cmp != 0) return cmp;
+            return (b.publishedAt ?? kZeroEpoch).compareTo(
+              a.publishedAt ?? kZeroEpoch,
+            );
+          });
+        }
+
         episodeId = unfinished.firstOrNull?.id;
       }
     } else {

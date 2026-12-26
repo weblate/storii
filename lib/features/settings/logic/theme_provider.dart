@@ -5,7 +5,7 @@ import 'package:storii/app/config/constants.dart';
 import 'package:storii/app/config/theme.dart';
 import 'package:storii/app/providers/settings_provider.dart';
 import 'package:storii/features/library/logic/cover_url_provider.dart';
-import 'package:storii/features/player/logic/dominant_color.dart';
+import 'package:storii/features/player/logic/image_seed_color.dart';
 import 'package:storii/features/player/logic/session_notifier.dart';
 import 'package:storii/features/settings/logic/dynamic_colors.dart';
 
@@ -149,5 +149,5 @@ Color? nowPlayingThemeColor(Ref ref) {
   final coverUrl = ref.watch(coverUrlProvider(itemId, type: .item));
   if (coverUrl == null) return null;
 
-  return ref.watch(dominantColorProvider(coverUrl)).value;
+  return ref.watch(imageSeedColorProvider(coverUrl)).value;
 }

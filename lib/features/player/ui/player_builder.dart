@@ -37,7 +37,7 @@ class _PlayerBuilderState extends ConsumerState<PlayerBuilder>
   void initState() {
     super.initState();
     _heightTween = Tween(begin: widget.minHeight, end: widget.maxHeight);
-    _controller = AnimationController(vsync: this, duration: kDurationMd);
+    _controller = AnimationController(vsync: this, duration: kDurationSm);
     _controller.addListener(_animationListener);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       ref

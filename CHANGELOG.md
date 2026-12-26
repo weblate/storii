@@ -6,6 +6,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/).
 
 ## [Unreleased]
 
+### Added
+
+- configurable episode count badge on podcast library cards/tiles
+- remember episode sort & filter per podcast setting
+- play oldest unplayed episode first for serial podcasts
+- wheel color picker in app color
+- scroll to book when opening a series from book detail screen
+- configurable completed color and in-progress color in appearance settings
+- settings search with flash-to-tile scroll reveal
+
+### Changed
+
+- moved offline mode toggle to server connection sheet
+- combined app color and theme style into single sheet
+- Now playing theme colors now match cover art more closely
+- moved the more button into the player header
+- updated full player UI
+
 ## [v0.14.3] - 2026-12-20
 
 ### Fixed

@@ -6,9 +6,10 @@ import 'package:storii/app/config/constants.dart';
 import 'package:storii/app/config/router.dart';
 
 class SeriesChipsList extends ConsumerWidget {
-  const new(this.series, {super.key});
+  const new(this.series, {super.key, this.scrollToItemId});
 
   final List<Series> series;
+  final String? scrollToItemId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -27,7 +28,12 @@ class SeriesChipsList extends ConsumerWidget {
               avatar: const Icon(Icons.stacked_bar_chart),
               avatarBoxConstraints: const BoxConstraints(),
               label: Text(sLabel, style: textTheme.labelLarge),
-              onPressed: () => context.push(AppRoute.seriesDetail.withId(s.id)),
+              onPressed: () {
+                context.push(
+                  AppRoute.seriesDetail.withId(s.id),
+                  extra: scrollToItemId,
+                );
+              },
               shape: RoundedRectangleBorder(borderRadius: .circular(kRadius)),
             );
           }),

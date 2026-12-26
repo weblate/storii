@@ -96,7 +96,11 @@ class _ItemDetailScreenState extends ConsumerState<ItemDetailScreen> {
                               ],
                             ),
                           ),
-                          if (item.isBook) SeriesChipsList(item.series),
+                          if (item.isBook)
+                            SeriesChipsList(
+                              item.series,
+                              scrollToItemId: item.id,
+                            ),
                           const SizedBox(height: 8),
                           ExpandableDescriptionWithChips(
                             data: item.description ?? l10n.noDescription,

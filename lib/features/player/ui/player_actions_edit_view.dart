@@ -171,11 +171,12 @@ class _PlayerActionsEditViewState extends ConsumerState<PlayerActionsEditView> {
                     },
                   ),
                 ),
-                IconButton(
-                  tooltip: l10n.more,
-                  onPressed: () {},
-                  icon: const Icon(Icons.more_horiz),
-                ),
+                if (preview.isEmpty)
+                  Container(
+                    height: 48,
+                    alignment: .center,
+                    child: Text(l10n.emptyMsg),
+                  ),
               ],
             ),
           ),

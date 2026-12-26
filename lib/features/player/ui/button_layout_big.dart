@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:storii/app/config/constants.dart';
 import 'package:storii/features/player/logic/audio_providers.dart';
 import 'package:storii/features/player/logic/player_theme.dart';
-import 'package:storii/features/player/ui/full_player_actions.dart';
 import 'package:storii/features/player/ui/play_button.dart';
 import 'package:storii/features/player/ui/seek_button.dart';
 
@@ -14,73 +13,54 @@ class ButtonLayoutBig extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return Padding(
       padding: const .symmetric(horizontal: 12),
-      child: Column(
-        mainAxisSize: .min,
-        children: [
-          const SizedBox(height: 8),
-          LayoutBuilder(
-            builder: (context, constraints) {
-              const gaps = 8 * 2;
-              final totalWidth = constraints.maxWidth - gaps;
-              final unit = totalWidth / 13;
-              final seekSize = unit * 4;
-              final playWidth = unit * 5;
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final totalWidth = constraints.maxWidth;
+          final unit = totalWidth / 13;
+          final sideWidth = unit * 4;
+          final sideHeight = sideWidth / 1.5;
+          final playWidth = unit * 5;
 
-              return Row(
-                spacing: 8,
+          return Row(
+            children: [
+              Column(
+                mainAxisSize: .min,
                 children: [
                   SizedBox(
-                    width: seekSize,
-                    height: seekSize,
+                    width: sideWidth,
+                    height: sideWidth,
                     child: const AppSeekButtonBig(isForward: false),
                   ),
                   SizedBox(
-                    width: playWidth,
-                    height: seekSize,
-                    child: const PlayButtonBig(),
-                  ),
-                  SizedBox(
-                    width: seekSize,
-                    height: seekSize,
-                    child: const AppSeekButtonBig(isForward: true),
-                  ),
-                ],
-              );
-            },
-          ),
-          const SizedBox(height: 8),
-          LayoutBuilder(
-            builder: (context, constraints) {
-              const gaps = 8 * 2;
-              final totalWidth = constraints.maxWidth - gaps;
-              final unit = totalWidth / 13;
-              final skipWidth = unit * 4;
-              final playWidth = unit * 5;
-              final height = skipWidth / 1.5;
-
-              return Row(
-                spacing: 8,
-                children: [
-                  SizedBox(
-                    width: skipWidth,
-                    height: height,
+                    width: sideWidth,
+                    height: sideHeight,
                     child: const _SkipButtonBig(isForward: false),
                   ),
+                ],
+              ),
+              SizedBox(
+                width: playWidth,
+                height: sideWidth,
+                child: const PlayButtonBig(),
+              ),
+              Column(
+                mainAxisSize: .min,
+                children: [
                   SizedBox(
-                    width: playWidth,
-                    height: height,
-                    child: const FullPlayerActionsBig(),
+                    width: sideWidth,
+                    height: sideWidth,
+                    child: const AppSeekButtonBig(isForward: true),
                   ),
                   SizedBox(
-                    width: skipWidth,
-                    height: height,
+                    width: sideWidth,
+                    height: sideHeight,
                     child: const _SkipButtonBig(isForward: true),
                   ),
                 ],
-              );
-            },
-          ),
-        ],
+              ),
+            ],
+          );
+        },
       ),
     );
   }

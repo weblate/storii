@@ -37,7 +37,7 @@ class SystemThemeTile extends ConsumerWidget {
         ),
         if (isDynamic)
           Padding(
-            padding: const .symmetric(horizontal: 16, vertical: 8),
+            padding: const .symmetric(horizontal: 16),
             child: asyncColors.when(
               data: (colors) => Wrap(
                 spacing: 8,

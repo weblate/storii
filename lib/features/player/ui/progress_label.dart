@@ -24,15 +24,24 @@ class ProgressLabel extends StatelessWidget {
               .clamp(0, 100)
         : 0;
 
-    return Text(
-      '${l10n.progressPercentComplete(percent)}  $kSmallDot  '
-      '${remaining.toReadableDuration(isLeft: true)}',
-      style: theme.textTheme.labelMedium?.copyWith(
-        color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.9),
-        fontWeight: .bold,
-        letterSpacing: 1,
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surface.withValues(alpha: 0.6),
+        borderRadius: .circular(kRadius),
       ),
-      textAlign: .center,
+      child: Padding(
+        padding: const .symmetric(vertical: 4, horizontal: 12),
+        child: Text(
+          '${l10n.progressPercentComplete(percent)}  $kSmallDot  '
+          '${remaining.toReadableDuration(isLeft: true)}',
+          style: theme.textTheme.labelMedium?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+            fontWeight: .bold,
+            letterSpacing: 1,
+          ),
+          textAlign: .center,
+        ),
+      ),
     );
   }
 }

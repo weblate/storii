@@ -10,6 +10,7 @@ import 'package:storii/features/auth/ui/add_user_sheet.dart';
 import 'package:storii/features/auth/ui/server_tile.dart';
 import 'package:storii/features/settings/ui/advanced/backup_settings_tile.dart';
 import 'package:storii/shared/helpers/extensions.dart';
+import 'package:storii/shared/helpers/helpers.dart';
 import 'package:storii/shared/widgets/app_buttons.dart';
 import 'package:storii/shared/widgets/empty_state.dart';
 import 'package:storii/shared/widgets/error_retry.dart';
@@ -95,12 +96,21 @@ class ServerListScreen extends ConsumerWidget {
                             ),
                             data: (servers) {
                               if (servers.isEmpty) {
-                                return const SizedBox(
-                                  height: 120,
-                                  child: EmptyState(),
+                                return SizedBox(
+                                  height: 220,
+                                  child: EmptyState(
+                                    subtitle: l10n.serverRequired,
+                                    action: AppTextButton(
+                                      text: l10n.help,
+                                      icon: const Icon(Icons.open_in_new),
+                                      onPressed: () => launchUrlHelper(
+                                        context,
+                                        'https://audiobookshelf.org',
+                                      ),
+                                    ),
+                                  ),
                                 );
                               }
-
                               return ListView.separated(
                                 physics: const NeverScrollableScrollPhysics(),
                                 padding: .zero,

@@ -5,7 +5,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:storii/api/abs/abs_api.dart';
 import 'package:storii/app/config/constants.dart';
 import 'package:storii/app/config/router.dart';
-import 'package:storii/app/config/theme.dart';
 import 'package:storii/app/init.dart';
 import 'package:storii/app/providers/media_progress_map_provider.dart';
 import 'package:storii/app/providers/settings_provider.dart';
@@ -14,6 +13,7 @@ import 'package:storii/features/library/ui/download_badge.dart';
 import 'package:storii/features/library/ui/image_widget.dart';
 import 'package:storii/features/library/ui/library_item_card.dart';
 import 'package:storii/features/library/ui/more_options_widget.dart';
+import 'package:storii/features/library/ui/podcast_badge.dart';
 import 'package:storii/shared/helpers/abs_model_extensions.dart';
 import 'package:storii/shared/widgets/press_feedback.dart';
 import 'package:storii/shared/widgets/progress_border_painter.dart';
@@ -42,6 +42,7 @@ class LibraryItemListTile extends ConsumerWidget {
         : item.title ?? l10n.noTitle;
 
     final seriesNumBooks = item.collapsedSeries?.numBooks;
+    final episodeNumber = item.recentEpisode?.episodeNumber;
 
     final mediaProgress = ref
         .watch(mediaProgressFromMapProvider(item.id, item.recentEpisode?.id))
@@ -109,8 +110,8 @@ class LibraryItemListTile extends ConsumerWidget {
                           painter: ProgressBorderPainter(
                             progress: progress,
                             color: isFinished || progress == 1
-                                ? appGreenColor
-                                : appRedColor,
+                                ? ref.watch(completedColorProvider)
+                                : ref.watch(inProgressColorProvider),
                           ),
                         ),
                       ),
@@ -149,7 +150,12 @@ class LibraryItemListTile extends ConsumerWidget {
                     episodeId: item.recentEpisode?.id,
                     fillColor: false,
                   ),
+                  if (episodeNumber != null) StackBadge(episodeNumber),
+                  if (item.isPodcast && episodeNumber == null)
+                    PodcastBadge(item: item),
                   if (seriesNumBooks != null) StackBadge('$seriesNumBooks'),
+                  if (item.seriesSequence != null && !isSeries)
+                    StackBadge('#${item.seriesSequence}'),
                   if (showPlay && !item.hasItemError)
                     PlayButtonBadge(
                       itemId: item.id,

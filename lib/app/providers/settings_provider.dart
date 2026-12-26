@@ -48,6 +48,8 @@ class AppSettingsNotifier extends _$AppSettingsNotifier {
       themeMode: .system,
       useDynamicColor: false,
       appColor: appPrimaryColor,
+      completedColor: defaultCompletedColor,
+      inProgressColor: defaultInProgressColor,
       schemeVariant: .fidelity,
       usePureBlack: false,
     ),
@@ -103,6 +105,8 @@ class UserSettingsNotifier extends _$UserSettingsNotifier {
       s.copyWith(
         homeShelves: DefaultUserSettings.homeShelves,
         rememberSort: DefaultUserSettings.rememberSort,
+        rememberEpisodeSort: DefaultUserSettings.rememberEpisodeSort,
+        podcastBadgeType: DefaultUserSettings.podcastBadgeType,
         stackedImagesVisible: DefaultUserSettings.stackedImagesVisible,
         libraryPageSize: DefaultUserSettings.libraryPageSize,
         seriesPageSize: DefaultUserSettings.seriesPageSize,

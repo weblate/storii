@@ -29,7 +29,7 @@ class ShellScaffold extends ConsumerWidget {
     final target = navTargets.firstWhereOrNull(
       (t) => t.item.route.path == path,
     );
-
+    final screenPadding = MediaQuery.paddingOf(context);
     final factor = ref.watch(playerExpandFactorProvider);
     final homePath = ref.watch(startupNavProvider).item.route.path;
 
@@ -52,7 +52,9 @@ class ShellScaffold extends ConsumerWidget {
         key: shellScaffoldKey,
         bottomNavigationBar: Padding(
           padding: .only(
-            bottom: MediaQuery.paddingOf(context).bottom * (1.0 - factor),
+            left: screenPadding.left,
+            right: screenPadding.right,
+            bottom: screenPadding.bottom * (1.0 - factor),
           ),
           child: Column(
             mainAxisSize: .min,

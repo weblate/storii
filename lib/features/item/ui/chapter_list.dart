@@ -28,34 +28,28 @@ void showChapterListSheet(
     shape: const RoundedRectangleBorder(
       borderRadius: .vertical(top: .circular(kRadiusXl)),
     ),
-    builder: (_) => DraggableScrollableSheet(
-      minChildSize: 0.4,
-      initialChildSize: 0.6,
-      expand: false,
-      builder: (context, controller) => DecoratedBox(
-        decoration: bottomSheetDecoration(context),
-        child: Column(
-          mainAxisSize: .min,
-          children: [
-            Padding(
-              padding: const .fromLTRB(24, 24, 24, 16),
-              child: Text(
-                l10n.chapters,
-                style: bottomSheetTitleTextStyle(context),
-                textAlign: .center,
-              ),
+    builder: (context) => DecoratedBox(
+      decoration: bottomSheetDecoration(context),
+      child: Column(
+        mainAxisSize: .min,
+        children: [
+          Padding(
+            padding: const .fromLTRB(24, 24, 24, 16),
+            child: Text(
+              l10n.chapters,
+              style: bottomSheetTitleTextStyle(context),
+              textAlign: .center,
             ),
-            Expanded(
-              child: ChapterList(
-                chapters: chapters,
-                itemId: itemId,
-                itemTitle: itemTitle,
-                episodeId: episodeId,
-                controller: controller,
-              ),
+          ),
+          Expanded(
+            child: ChapterList(
+              chapters: chapters,
+              itemId: itemId,
+              itemTitle: itemTitle,
+              episodeId: episodeId,
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     ),
   );
@@ -68,20 +62,21 @@ class ChapterList extends ConsumerStatefulWidget {
     required this.itemId,
     this.episodeId,
     required this.itemTitle,
-    required this.controller,
   });
   final List<BookChapter> chapters;
   final String itemId;
   final String? episodeId;
   final String itemTitle;
-  final ScrollController controller;
 
   @override
   ConsumerState<ChapterList> createState() => _ChapterListState();
 }
 
 class _ChapterListState extends ConsumerState<ChapterList> {
-  static const _tileHeight = 70.0; // rough estimate
+  static const _tileHeight = 68.0;
+  static const _bottomPadding = 36.0;
+  final _prototypeKey = GlobalKey();
+  final _controller = ScrollController();
 
   @override
   void initState() {
@@ -89,19 +84,43 @@ class _ChapterListState extends ConsumerState<ChapterList> {
     WidgetsBinding.instance.addPostFrameCallback((_) => _scrollToActive());
   }
 
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  double _tileExtent(ScrollPosition position) {
+    final box = _prototypeKey.currentContext?.findRenderObject() as RenderBox?;
+    if (box != null && box.hasSize && box.size.height > 0) {
+      return box.size.height;
+    }
+    final count = widget.chapters.length;
+    if (count > 1 && position.maxScrollExtent > 0) {
+      return (position.maxScrollExtent +
+              position.viewportDimension -
+              _bottomPadding) /
+          count;
+    }
+    return _tileHeight;
+  }
+
   void _scrollToActive() {
+    if (!mounted || !_controller.hasClients) return;
     final current = ref.read(currentChapterProvider).value;
     if (current == null) return;
 
     final index = widget.chapters.indexWhere((c) => c.start == current.start);
     if (index < 0) return;
 
-    final offset = index * _tileHeight;
-    final viewportHeight = widget.controller.position.viewportDimension;
-    final centeredOffset = offset - (viewportHeight / 2) + (_tileHeight / 2);
+    final position = _controller.position;
+    final tileHeight = _tileExtent(position);
+    final offset = index * tileHeight;
+    final centeredOffset =
+        offset - (position.viewportDimension / 2) + (tileHeight / 2);
 
-    widget.controller.animateTo(
-      centeredOffset.clamp(0.0, widget.controller.position.maxScrollExtent),
+    _controller.animateTo(
+      centeredOffset.clamp(0.0, position.maxScrollExtent),
       duration: kDurationMd,
       curve: Curves.easeOutCubic,
     );
@@ -114,8 +133,8 @@ class _ChapterListState extends ConsumerState<ChapterList> {
     }
 
     return ListView.builder(
-      padding: const .only(bottom: 36),
-      controller: widget.controller,
+      padding: const .only(bottom: _bottomPadding),
+      controller: _controller,
       itemCount: widget.chapters.length,
       itemBuilder: (context, index) => _ChapterTile(
         index,
@@ -124,6 +143,14 @@ class _ChapterListState extends ConsumerState<ChapterList> {
         itemId: widget.itemId,
         episodeId: widget.episodeId,
         itemTitle: widget.itemTitle,
+      ),
+      prototypeItem: _ChapterTile(
+        0,
+        key: _prototypeKey,
+        chapter: const BookChapter(id: 0, start: .zero, end: .zero, title: ''),
+        noOfChapters: 1,
+        itemId: '',
+        itemTitle: '',
       ),
     );
   }
@@ -137,6 +164,7 @@ class _ChapterTile extends ConsumerWidget {
     required this.itemId,
     this.episodeId,
     required this.itemTitle,
+    super.key,
   });
 
   final BookChapter chapter;
@@ -252,7 +280,7 @@ class _ChapterTile extends ConsumerWidget {
                 children: [
                   Text(
                     chapter.title,
-                    maxLines: 2,
+                    maxLines: 1,
                     overflow: .ellipsis,
                     style: textTheme.bodyMedium?.copyWith(
                       fontWeight: .w500,

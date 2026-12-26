@@ -10,6 +10,7 @@ import 'package:storii/features/library/ui/items_grid_view.dart';
 import 'package:storii/features/library/ui/items_list_view.dart';
 import 'package:storii/shared/widgets/app_bottom_sheet.dart';
 import 'package:storii/shared/widgets/empty_state.dart';
+import 'package:storii/shared/widgets/waveform.dart';
 
 class DownloadsScreen extends ConsumerStatefulWidget {
   const new({super.key});
@@ -38,7 +39,7 @@ class _DownloadsScreenState extends ConsumerState<DownloadsScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final items = ref.watch(downloadedItemsProvider).value ?? [];
+    final itemsAsync = ref.watch(downloadedItemsProvider);
     final isListView = ref.watch(
       libraryDisplayModeProvider.select((s) => s == .listView),
     );
@@ -70,17 +71,27 @@ class _DownloadsScreenState extends ConsumerState<DownloadsScreen> {
           ),
         ],
       ),
-      body: isListView
-          ? ItemsListView(
+      body: itemsAsync.maybeWhen(
+        skipLoadingOnRefresh: true,
+        skipLoadingOnReload: true,
+        data: (items) {
+          if (isListView) {
+            return ItemsListView(
               items,
               scrollController: _scrollController,
               showPlay: true,
-            )
-          : ItemsGridView(
-              items,
-              scrollController: _scrollController,
-              showPlay: true,
-            ),
+            );
+          }
+          return ItemsGridView(
+            items,
+            scrollController: _scrollController,
+            showPlay: true,
+          );
+        },
+        orElse: () {
+          return const Center(child: RandomWaveform());
+        },
+      ),
     );
   }
 }

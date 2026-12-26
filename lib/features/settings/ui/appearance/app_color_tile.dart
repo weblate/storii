@@ -1,9 +1,11 @@
+import 'package:flex_color_picker/flex_color_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:storii/app/config/constants.dart';
 import 'package:storii/app/config/theme.dart';
 import 'package:storii/app/init.dart';
 import 'package:storii/app/providers/settings_provider.dart';
+import 'package:storii/features/settings/ui/appearance/scheme_variant_dropdown.dart';
 import 'package:storii/shared/helpers/extensions.dart';
 import 'package:storii/shared/widgets/app_bottom_sheet.dart';
 import 'package:storii/shared/widgets/app_buttons.dart';
@@ -14,14 +16,34 @@ class AppColorTile extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final appColor = ref.watch(appColorProvider);
+    final systemTheme = ref.watch(useDynamicColorProvider);
+    final isDefault = appColor == appPrimaryColor;
 
     return ListTile(
+      enabled: !systemTheme,
       title: Text(l10n.appColor),
-      subtitle: Text(appColor.toHexNoAlpha(addHash: true)),
-      trailing: Container(
-        width: 24,
-        height: 24,
-        decoration: BoxDecoration(color: appColor, shape: .circle),
+      subtitle: Text(
+        isDefault ? l10n.defaultWord : appColor.toHexNoAlpha(addHash: true),
+      ),
+      trailing: SizedBox(
+        width: 60,
+        height: 40,
+        child: Container(
+          margin: const .all(4),
+          decoration: BoxDecoration(
+            color: isDefault ? Colors.transparent : appColor,
+            borderRadius: .circular(kRadiusXl),
+            border: Border.all(
+              color: isDefault
+                  ? Theme.of(context).colorScheme.outline
+                  : Colors.transparent,
+              width: 2,
+            ),
+          ),
+          child: isDefault
+              ? const Icon(Icons.color_lens_outlined, size: 24)
+              : null,
+        ),
       ),
       onTap: () {
         AppBottomSheet.show(
@@ -44,12 +66,14 @@ class _AppColorSheet extends ConsumerStatefulWidget {
 class _AppColorSheetState extends ConsumerState<_AppColorSheet> {
   late TextEditingController _controller;
   late Color _previewColor;
+  late DynamicSchemeVariant _selectedVariant;
   String? _error;
 
   @override
   void initState() {
     super.initState();
     _previewColor = ref.read(appColorProvider);
+    _selectedVariant = ref.read(schemeVariantProvider);
     _controller = TextEditingController(text: _previewColor.toHexNoAlpha());
   }
 
@@ -59,7 +83,15 @@ class _AppColorSheetState extends ConsumerState<_AppColorSheet> {
     super.dispose();
   }
 
-  void _onChanged(String value) {
+  void _onColorChanged(Color color) {
+    setState(() {
+      _previewColor = color;
+      _error = null;
+      _controller.text = color.toHexNoAlpha();
+    });
+  }
+
+  void _onHexChanged(String value) {
     setState(() {
       _error = null;
       try {
@@ -70,22 +102,46 @@ class _AppColorSheetState extends ConsumerState<_AppColorSheet> {
     });
   }
 
-  @override
-  Widget build(BuildContext context) {
+  ColorScheme _scheme(BuildContext context) {
     final brightness = Theme.of(context).brightness;
-    final textTheme = Theme.of(context).textTheme;
-    final scheme = ColorScheme.fromSeed(
+    return ColorScheme.fromSeed(
       seedColor: _previewColor,
       brightness: brightness,
+      dynamicSchemeVariant: _selectedVariant,
       surface: getSurfaceColor(_previewColor, brightness),
     );
+  }
 
-    return Column(
-      mainAxisSize: .min,
-      children: [
-        Padding(
-          padding: const .fromLTRB(24, 0, 24, 16),
-          child: TextField(
+  Future<void> _save() async {
+    if (_error != null) return;
+    await ref.read(appSettingsProvider.notifier).setAppColor(_previewColor);
+    await ref
+        .read(appSettingsProvider.notifier)
+        .setSchemeVariant(_selectedVariant);
+    await ref.read(appSettingsProvider.notifier).setUseDynamicColor(false);
+    if (!mounted) return;
+    Navigator.pop(context);
+  }
+
+  Future<void> _resetToDefault() async {
+    await ref.read(appSettingsProvider.notifier).setAppColor(appPrimaryColor);
+    await ref.read(appSettingsProvider.notifier).setSchemeVariant(.fidelity);
+    if (!mounted) return;
+    Navigator.pop(context);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    final scheme = _scheme(context);
+
+    return Padding(
+      padding: const .symmetric(horizontal: 24),
+      child: Column(
+        mainAxisSize: .min,
+        spacing: 16,
+        children: [
+          TextField(
             controller: _controller,
             decoration: InputDecoration(
               labelText: l10n.hexColor,
@@ -99,78 +155,94 @@ class _AppColorSheetState extends ConsumerState<_AppColorSheet> {
               ),
               suffixIconConstraints: const .new(maxWidth: 48, maxHeight: 48),
             ),
-            onChanged: _onChanged,
+            onChanged: _onHexChanged,
           ),
-        ),
-        Container(
-          margin: const .symmetric(horizontal: 24),
-          padding: const .all(16),
-          decoration: BoxDecoration(
-            color: scheme.surface,
-            border: .all(width: 2, color: scheme.outline),
-            borderRadius: .circular(kRadius),
+          SizedBox(
+            width: double.infinity,
+            child: ColorPicker(
+              color: _previewColor,
+              onColorChanged: _onColorChanged,
+              padding: .zero,
+              showColorName: true,
+              enableShadesSelection: false,
+              pickersEnabled: const {
+                .wheel: true,
+                .primary: false,
+                .accent: false,
+              },
+            ),
           ),
-          child: Column(
-            spacing: 8,
+          SchemeVariantDropdown(
+            selectedVariant: _selectedVariant,
+            onChanged: (v) => setState(() => _selectedVariant = v),
+          ),
+          Container(
+            padding: const .all(16),
+            decoration: BoxDecoration(
+              color: scheme.surface,
+              border: .all(width: 2, color: scheme.outline),
+              borderRadius: .circular(kRadius),
+            ),
+            child: Column(
+              spacing: 8,
+              children: [
+                Text(
+                  l10n.themePreview,
+                  style: textTheme.bodyMedium?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                    fontWeight: .bold,
+                  ),
+                ),
+                Row(
+                  spacing: 12,
+                  mainAxisAlignment: .center,
+                  children: [
+                    _PreviewDot(
+                      color: scheme.primary,
+                      label: l10n.primary,
+                      outline: scheme.primaryContainer,
+                    ),
+                    _PreviewDot(
+                      color: scheme.secondary,
+                      label: l10n.secondary,
+                      outline: scheme.secondaryContainer,
+                    ),
+                    _PreviewDot(
+                      color: scheme.tertiary,
+                      label: l10n.tertiary,
+                      outline: scheme.tertiaryContainer,
+                    ),
+                    _PreviewDot(
+                      color: scheme.error,
+                      label: l10n.error,
+                      outline: scheme.errorContainer,
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          Column(
+            mainAxisSize: .min,
             children: [
-              Text(
-                l10n.themePreview,
-                style: textTheme.bodyMedium?.copyWith(
-                  color: scheme.onSurfaceVariant,
-                  fontWeight: .bold,
+              SizedBox(
+                width: double.infinity,
+                child: AppTextButton(
+                  onPressed: _resetToDefault,
+                  text: l10n.resetToDefault,
                 ),
               ),
-              Row(
-                spacing: 12,
-                mainAxisAlignment: .center,
-                children: [
-                  _PreviewDot(
-                    color: scheme.primary,
-                    label: l10n.primary,
-                    outline: scheme.primaryContainer,
-                  ),
-                  _PreviewDot(
-                    color: scheme.secondary,
-                    label: l10n.secondary,
-                    outline: scheme.secondaryContainer,
-                  ),
-                  _PreviewDot(
-                    color: scheme.tertiary,
-                    label: l10n.tertiary,
-                    outline: scheme.tertiaryContainer,
-                  ),
-                  _PreviewDot(
-                    color: scheme.error,
-                    label: l10n.error,
-                    outline: scheme.errorContainer,
-                  ),
-                ],
+              SizedBox(
+                width: double.infinity,
+                child: AppFilledButton(
+                  onPressed: _error == null ? _save : null,
+                  text: l10n.save,
+                ),
               ),
             ],
           ),
-        ),
-        const SizedBox(height: 24),
-        Padding(
-          padding: const .all(16),
-          child: SizedBox(
-            width: double.infinity,
-            child: AppFilledButton(
-              onPressed: _error == null
-                  ? () {
-                      ref
-                          .read(appSettingsProvider.notifier)
-                          .setAppColor(_previewColor);
-                      ref
-                          .read(appSettingsProvider.notifier)
-                          .setUseDynamicColor(false);
-                      Navigator.pop(context);
-                    }
-                  : null,
-              text: l10n.save,
-            ),
-          ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
