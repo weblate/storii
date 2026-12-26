@@ -6,6 +6,7 @@ import 'package:storii/app/init.dart';
 import 'package:storii/features/settings/ui/library/image_resolution_tiles.dart';
 import 'package:storii/features/settings/ui/library/image_size_tiles.dart';
 import 'package:storii/features/settings/ui/library/pagination_tiles.dart';
+import 'package:storii/features/settings/ui/library/podcast_badge_type.dart';
 import 'package:storii/features/settings/ui/library/remember_sort_tile.dart';
 import 'package:storii/features/settings/ui/library/reorder_home_shelves.dart';
 import 'package:storii/features/settings/ui/library/stacked_images_visible_tile.dart';
@@ -58,6 +59,7 @@ class LibrarySettingsScreen extends ConsumerWidget {
             title: l10n.display,
             children: const [
               StackedImagesVisibleTile(),
+              PodcastBadgeTypeTile(),
               PaginationListTile(),
               ImageResolutionListTile(),
               ImageSizeListTile(),

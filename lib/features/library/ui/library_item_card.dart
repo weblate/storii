@@ -12,6 +12,7 @@ import 'package:storii/features/library/ui/download_badge.dart';
 import 'package:storii/features/library/ui/image_widget.dart';
 import 'package:storii/features/library/ui/item_card_progress_widget.dart';
 import 'package:storii/features/library/ui/more_options_widget.dart';
+import 'package:storii/features/library/ui/podcast_badge.dart';
 import 'package:storii/features/player/logic/audio_providers.dart';
 import 'package:storii/features/player/logic/queue_providers.dart';
 import 'package:storii/features/player/logic/session_notifier.dart';
@@ -115,6 +116,12 @@ class LibraryItemCard extends ConsumerWidget {
                         top: 6,
                         right: 6,
                         child: StackBadge(episodeNumber),
+                      ),
+                    if (item.isPodcast && episodeNumber == null)
+                      Positioned(
+                        top: 6,
+                        right: 6,
+                        child: PodcastBadge(item: item),
                       ),
                     Positioned(
                       bottom: 6,

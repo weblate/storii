@@ -107,6 +107,12 @@ _UserSettings _$UserSettingsFromJson(
   downloadSortValue:
       $enumDecodeNullable(_$DownloadSortEnumMap, json['downloadSortValue']) ??
       DefaultUserSettings.downloadSortValue,
+  podcastBadgeType:
+      $enumDecodeNullable(
+        _$PodcastBadgeTypeEnumMap,
+        json['podcastBadgeType'],
+      ) ??
+      DefaultUserSettings.podcastBadgeType,
   fadeOnSleep: json['fadeOnSleep'] as bool? ?? DefaultUserSettings.fadeOnSleep,
   fadeOnSleepDuration: json['fadeOnSleepDuration'] == null
       ? DefaultUserSettings.fadeOnSleepDuration
@@ -332,6 +338,7 @@ Map<String, dynamic> _$UserSettingsToJson(
   'authorSortValue': _$AuthorSortEnumMap[instance.authorSortValue]!,
   'seriesSortValue': _$SeriesSortEnumMap[instance.seriesSortValue]!,
   'downloadSortValue': _$DownloadSortEnumMap[instance.downloadSortValue]!,
+  'podcastBadgeType': _$PodcastBadgeTypeEnumMap[instance.podcastBadgeType]!,
   'fadeOnSleep': instance.fadeOnSleep,
   'fadeOnSleepDuration': instance.fadeOnSleepDuration.inMicroseconds,
   'fadeOnSleepMinVolume': instance.fadeOnSleepMinVolume,
@@ -477,6 +484,13 @@ const _$DownloadSortEnumMap = {
   DownloadSort.size: 'size',
   DownloadSort.added: 'added',
   DownloadSort.lastListened: 'lastListened',
+};
+
+const _$PodcastBadgeTypeEnumMap = {
+  PodcastBadgeType.none: 'none',
+  PodcastBadgeType.total: 'total',
+  PodcastBadgeType.unfinished: 'unfinished',
+  PodcastBadgeType.downloaded: 'downloaded',
 };
 
 const _$FullPlayerActionsEnumMap = {

@@ -20,6 +20,7 @@ sealed class LibraryItem with _$LibraryItem {
     @Default('') String relPath,
     @Default(false) bool isFile,
     int? size,
+    int? numEpisodesIncomplete,
     String? sequence,
     String? seriesSequence,
     MediaProgress? userMediaProgress,

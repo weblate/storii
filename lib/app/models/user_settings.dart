@@ -43,6 +43,7 @@ class DefaultUserSettings {
   static const AuthorSort authorSortValue = .name;
   static const SeriesSort seriesSortValue = .name;
   static const DownloadSort downloadSortValue = .added;
+  static const PodcastBadgeType podcastBadgeType = .unfinished;
   static const fadeOnSleep = true;
   static const fadeOnSleepDuration = Duration(minutes: 1);
   static const fadeOnSleepMinVolume = 0.2;
@@ -178,6 +179,9 @@ sealed class UserSettings with _$UserSettings {
 
     @Default(DefaultUserSettings.downloadSortValue)
     DownloadSort downloadSortValue,
+
+    @Default(DefaultUserSettings.podcastBadgeType)
+    PodcastBadgeType podcastBadgeType,
 
     @Default(DefaultUserSettings.fadeOnSleep) bool fadeOnSleep,
 

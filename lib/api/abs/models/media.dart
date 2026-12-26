@@ -57,7 +57,7 @@ class MediaConverter implements JsonConverter<Media, Map<String, dynamic>> {
     if (json.containsKey('runtimeType')) return _$MediaFromJson(json);
 
     final MediaType mediaType;
-    if (json.containsKey('episodes')) {
+    if (json.containsKey('numEpisodes')) {
       mediaType = .podcast;
     } else {
       mediaType = .book;

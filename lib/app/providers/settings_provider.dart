@@ -104,6 +104,7 @@ class UserSettingsNotifier extends _$UserSettingsNotifier {
         homeShelves: DefaultUserSettings.homeShelves,
         rememberSort: DefaultUserSettings.rememberSort,
         rememberEpisodeSort: DefaultUserSettings.rememberEpisodeSort,
+        podcastBadgeType: DefaultUserSettings.podcastBadgeType,
         stackedImagesVisible: DefaultUserSettings.stackedImagesVisible,
         libraryPageSize: DefaultUserSettings.libraryPageSize,
         seriesPageSize: DefaultUserSettings.seriesPageSize,

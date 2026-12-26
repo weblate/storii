@@ -95,7 +95,7 @@ final class UserSettingsNotifierProvider
 }
 
 String _$userSettingsNotifierHash() =>
-    r'6ab70d2868e71bfba42d9722130819771620a330';
+    r'8a337cc20aec0f287b575db30b5f6f3c880dde96';
 
 abstract class _$UserSettingsNotifier extends $Notifier<UserSettings?> {
   UserSettings? build();
@@ -334,6 +334,9 @@ extension UserSettingsSetters on UserSettingsNotifier {
 
   Future<void> setDownloadSortValue(DownloadSort value) =>
       _save(state?.copyWith(downloadSortValue: value));
+
+  Future<void> setPodcastBadgeType(PodcastBadgeType value) =>
+      _save(state?.copyWith(podcastBadgeType: value));
 
   Future<void> setFadeOnSleep(bool value) =>
       _save(state?.copyWith(fadeOnSleep: value));
@@ -792,6 +795,15 @@ final downloadSortValueProvider = Provider<DownloadSort>(
     ),
   ),
   name: 'downloadSortValueProvider',
+);
+
+final podcastBadgeTypeProvider = Provider<PodcastBadgeType>(
+  (ref) => ref.watch(
+    userSettingsProvider.select(
+      (s) => s?.podcastBadgeType ?? DefaultUserSettings.podcastBadgeType,
+    ),
+  ),
+  name: 'podcastBadgeTypeProvider',
 );
 
 final fadeOnSleepProvider = Provider<bool>(

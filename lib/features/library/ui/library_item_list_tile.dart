@@ -14,6 +14,7 @@ import 'package:storii/features/library/ui/download_badge.dart';
 import 'package:storii/features/library/ui/image_widget.dart';
 import 'package:storii/features/library/ui/library_item_card.dart';
 import 'package:storii/features/library/ui/more_options_widget.dart';
+import 'package:storii/features/library/ui/podcast_badge.dart';
 import 'package:storii/shared/helpers/abs_model_extensions.dart';
 import 'package:storii/shared/widgets/press_feedback.dart';
 import 'package:storii/shared/widgets/progress_border_painter.dart';
@@ -42,6 +43,7 @@ class LibraryItemListTile extends ConsumerWidget {
         : item.title ?? l10n.noTitle;
 
     final seriesNumBooks = item.collapsedSeries?.numBooks;
+    final episodeNumber = item.recentEpisode?.episodeNumber;
 
     final mediaProgress = ref
         .watch(mediaProgressFromMapProvider(item.id, item.recentEpisode?.id))
@@ -149,6 +151,9 @@ class LibraryItemListTile extends ConsumerWidget {
                     episodeId: item.recentEpisode?.id,
                     fillColor: false,
                   ),
+                  if (episodeNumber != null) StackBadge(episodeNumber),
+                  if (item.isPodcast && episodeNumber == null)
+                    PodcastBadge(item: item),
                   if (seriesNumBooks != null) StackBadge('$seriesNumBooks'),
                   if (item.seriesSequence != null && !isSeries)
                     StackBadge('#${item.seriesSequence}'),

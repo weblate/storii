@@ -140,6 +140,20 @@ enum DownloadSort implements Enum {
   };
 }
 
+enum PodcastBadgeType {
+  none,
+  total,
+  unfinished,
+  downloaded;
+
+  String get label => switch (this) {
+    .none => l10n.none,
+    .total => l10n.totalEpisodes,
+    .unfinished => l10n.unfinishedEpisodes,
+    .downloaded => l10n.downloadedEpisodes,
+  };
+}
+
 enum EpisodeSort {
   published,
   title,

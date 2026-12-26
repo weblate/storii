@@ -1,4 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:storii/api/abs/models/enums.dart';
 import 'package:storii/api/abs/models/filter.dart';
 import 'package:storii/api/abs/models/json_converters.dart';
 
@@ -19,8 +20,21 @@ abstract class LibraryItemsRequestParams with _$LibraryItemsRequestParams {
     @BoolBinaryConverter()
     @JsonKey(name: 'collapseseries')
     bool? collapseSeries,
+
+    @BoolBinaryConverter() bool? minified,
+
+    @includeListToJson @Default([]) List<LibraryItemsIncludeOption> include,
   }) = _LibraryItemsRequestParams;
 
   factory fromJson(Map<String, dynamic> json) =>
       _$LibraryItemsRequestParamsFromJson(json);
+}
+
+enum LibraryItemsIncludeOption with IncludeOption {
+  numEpisodesIncomplete('numEpisodesIncomplete');
+
+  @override
+  final String name;
+
+  new(this.name);
 }
