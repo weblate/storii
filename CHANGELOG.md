@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/2.0.0/).
 - wheel color picker in app color
 - scroll to book when opening a series from book detail screen
 - configurable completed color and in-progress color in appearance settings
+- settings search with flash-to-tile scroll reveal
 
 ### Changed
 
