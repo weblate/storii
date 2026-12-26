@@ -42,7 +42,7 @@ final class AppSettingsNotifierProvider
 }
 
 String _$appSettingsNotifierHash() =>
-    r'46c123e653bb35e47de67ab1ee28a5337e1c427e';
+    r'1b7c9b8650c1ac659eb4e405e51ba632162e3abc';
 
 abstract class _$AppSettingsNotifier extends $Notifier<AppSettings> {
   AppSettings build();
@@ -135,6 +135,12 @@ extension AppSettingsSetters on AppSettingsNotifier {
   Future<void> setUsePureBlack(bool value) =>
       _save(state.copyWith(usePureBlack: value));
 
+  Future<void> setCompletedColor(Color value) =>
+      _save(state.copyWith(completedColor: value));
+
+  Future<void> setInProgressColor(Color value) =>
+      _save(state.copyWith(inProgressColor: value));
+
   Future<void> setCurrentUser(UserDomain? value) =>
       _save(state.copyWith(currentUser: value));
 
@@ -185,6 +191,16 @@ final schemeVariantProvider = Provider<DynamicSchemeVariant>(
 final usePureBlackProvider = Provider<bool>(
   (ref) => ref.watch(appSettingsProvider.select((s) => s.usePureBlack)),
   name: 'usePureBlackProvider',
+);
+
+final completedColorProvider = Provider<Color>(
+  (ref) => ref.watch(appSettingsProvider.select((s) => s.completedColor)),
+  name: 'completedColorProvider',
+);
+
+final inProgressColorProvider = Provider<Color>(
+  (ref) => ref.watch(appSettingsProvider.select((s) => s.inProgressColor)),
+  name: 'inProgressColorProvider',
 );
 
 final currentUserProvider = Provider<UserDomain?>(

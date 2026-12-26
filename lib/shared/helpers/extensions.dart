@@ -108,8 +108,8 @@ extension LogLevelX on LogLevel {
       .debug => scheme.onSurfaceVariant,
       .info => scheme.primary,
       .warning => appYellowColor,
-      .error => appRedColor,
-      .http => appGreenColor,
+      .error => scheme.errorContainer,
+      .http => scheme.tertiary,
     };
   }
 }
@@ -200,7 +200,7 @@ extension SnackBarShorthand on ScaffoldMessengerState {
           style: TextStyle(color: isError ? Colors.white : null),
         ),
         duration: duration ?? const Duration(seconds: 2),
-        backgroundColor: isError ? appRedColor : null,
+        backgroundColor: isError ? Theme.of(context).colorScheme.error : null,
       ),
     );
   }

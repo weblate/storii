@@ -18,6 +18,7 @@ class MetadataTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
     return Padding(
       padding: const .fromLTRB(16, 12, 16, 12),
       child: TextField(
@@ -33,9 +34,9 @@ class MetadataTextField extends StatelessWidget {
               text: label,
               children: [
                 if (isRequired)
-                  const TextSpan(
+                  TextSpan(
                     text: '*',
-                    style: TextStyle(color: appRedColor),
+                    style: TextStyle(color: scheme.error),
                   ),
               ],
             ),

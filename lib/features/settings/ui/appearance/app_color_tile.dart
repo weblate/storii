@@ -149,6 +149,11 @@ class _AppColorSheetState extends ConsumerState<_AppColorSheet> {
               errorText: _error,
               prefixText: '#',
               helperText: l10n.hexFormatHint,
+              suffixIcon: Container(
+                margin: const .only(right: 12),
+                decoration: BoxDecoration(color: _previewColor, shape: .circle),
+              ),
+              suffixIconConstraints: const .new(maxWidth: 48, maxHeight: 48),
             ),
             onChanged: _onHexChanged,
           ),
@@ -222,16 +227,16 @@ class _AppColorSheetState extends ConsumerState<_AppColorSheet> {
             children: [
               SizedBox(
                 width: double.infinity,
-                child: AppFilledButton(
-                  onPressed: _error == null ? _save : null,
-                  text: l10n.save,
+                child: AppTextButton(
+                  onPressed: _resetToDefault,
+                  text: l10n.resetToDefault,
                 ),
               ),
               SizedBox(
                 width: double.infinity,
-                child: AppTextButton(
-                  onPressed: _resetToDefault,
-                  text: l10n.resetToDefault,
+                child: AppFilledButton(
+                  onPressed: _error == null ? _save : null,
+                  text: l10n.save,
                 ),
               ),
             ],

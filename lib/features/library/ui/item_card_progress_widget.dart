@@ -2,8 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:storii/api/abs/abs_api.dart';
 import 'package:storii/app/config/constants.dart';
-import 'package:storii/app/config/theme.dart';
 import 'package:storii/app/providers/media_progress_map_provider.dart';
+import 'package:storii/app/providers/settings_provider.dart';
 import 'package:storii/shared/helpers/abs_model_extensions.dart';
 
 class ItemCardProgressWidget extends ConsumerWidget {
@@ -29,7 +29,9 @@ class ItemCardProgressWidget extends ConsumerWidget {
         borderRadius: .circular(kRadius),
         backgroundColor: Colors.transparent,
         valueColor: AlwaysStoppedAnimation<Color>(
-          isFinished ? appGreenColor : appRedColor,
+          isFinished
+              ? ref.watch(completedColorProvider)
+              : ref.watch(inProgressColorProvider),
         ),
       ),
     );

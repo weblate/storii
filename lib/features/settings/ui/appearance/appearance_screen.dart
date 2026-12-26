@@ -5,6 +5,7 @@ import 'package:storii/app/config/router.dart';
 import 'package:storii/app/init.dart';
 import 'package:storii/app/providers/settings_provider.dart';
 import 'package:storii/features/settings/ui/appearance/app_color_tile.dart';
+import 'package:storii/features/settings/ui/appearance/app_progress_color_tile.dart';
 import 'package:storii/features/settings/ui/appearance/binary_bytes_tile.dart';
 import 'package:storii/features/settings/ui/appearance/datetime_format_tile.dart';
 import 'package:storii/features/settings/ui/appearance/font_family.dart';
@@ -108,6 +109,8 @@ class AppearanceScreen extends ConsumerWidget {
                 },
               ),
               const AppColorTile(),
+              const AppProgressColorTile(isCompleted: true),
+              const AppProgressColorTile(isCompleted: false),
               const SystemThemeTile(),
             ],
           ),

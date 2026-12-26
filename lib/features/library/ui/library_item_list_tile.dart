@@ -5,7 +5,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:storii/api/abs/abs_api.dart';
 import 'package:storii/app/config/constants.dart';
 import 'package:storii/app/config/router.dart';
-import 'package:storii/app/config/theme.dart';
 import 'package:storii/app/init.dart';
 import 'package:storii/app/providers/media_progress_map_provider.dart';
 import 'package:storii/app/providers/settings_provider.dart';
@@ -111,8 +110,8 @@ class LibraryItemListTile extends ConsumerWidget {
                           painter: ProgressBorderPainter(
                             progress: progress,
                             color: isFinished || progress == 1
-                                ? appGreenColor
-                                : appRedColor,
+                                ? ref.watch(completedColorProvider)
+                                : ref.watch(inProgressColorProvider),
                           ),
                         ),
                       ),

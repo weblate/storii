@@ -48,6 +48,8 @@ class AppSettingsNotifier extends _$AppSettingsNotifier {
       themeMode: .system,
       useDynamicColor: false,
       appColor: appPrimaryColor,
+      completedColor: defaultCompletedColor,
+      inProgressColor: defaultInProgressColor,
       schemeVariant: .fidelity,
       usePureBlack: false,
     ),

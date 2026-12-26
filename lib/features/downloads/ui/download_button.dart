@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:storii/api/abs/abs_api.dart';
 import 'package:storii/app/config/constants.dart';
 import 'package:storii/app/config/router.dart';
-import 'package:storii/app/config/theme.dart';
 import 'package:storii/app/init.dart';
 import 'package:storii/app/models/storage_location.dart';
 import 'package:storii/app/providers/settings_provider.dart';
@@ -129,9 +128,9 @@ class DownloadButton extends ConsumerWidget {
       ),
       .completed => IconButton(
         tooltip: l10n.downloaded,
-        icon: const Icon(
+        icon: Icon(
           Icons.download_for_offline_outlined,
-          color: appGreenColor,
+          color: ref.watch(completedColorProvider),
         ),
         onPressed: () =>
             showDownloadsDeleteDialog(context, item: item, ref: ref),
